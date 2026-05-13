@@ -10,6 +10,10 @@ import hashlib
 import secrets
 from datetime import datetime, timedelta
 from typing import Optional
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 from database import (init_db, save_email, verify_admin, change_password,
                       get_all_posts, get_post, get_post_by_slug, create_post,
@@ -38,7 +42,8 @@ app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), na
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 # ===== CONFIGURATION =====
-ADMIN_USERNAME = "admin"
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "BlockGenius@2026!")
 SESSION_SECRET = secrets.token_hex(32)
 
 # ===== HIDDEN ADMIN CONFIG =====
@@ -455,14 +460,20 @@ async def admin_delete_post(request: Request, post_id: int):
 
 # ===== ADMIN: SOCIAL LINKS =====
 @app.post(f"{ADMIN_PREFIX}/social/update")
-async def admin_update_social(request: Request, platform: str = Form(...), url: str = Form(...)):
-    """Update a social link."""
+async def admin_update_social(request: Request):
+    """Update all social links at once."""
     if not check_admin_access(request):
         raise HTTPException(status_code=404, detail="Page not found")
     if not check_admin_session(request):
         return RedirectResponse(url=f"{ADMIN_PREFIX}/login?access={ADMIN_ACCESS_KEY}", status_code=303)
     
-    update_social_link(platform, url)
+    form_data = await request.form()
+    for field_name, field_value in form_data.multi_items():
+        if field_name.startswith("url_"):
+            platform = field_name[4:]  # Remove "url_" prefix to get platform name
+            url = field_value
+            update_social_link(platform, url)
+    
     return RedirectResponse(url=f"{ADMIN_PREFIX}?access={ADMIN_ACCESS_KEY}&tab=social&success=updated", status_code=303)
 
 # ===== ADMIN: SETTINGS =====

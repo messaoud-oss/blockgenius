@@ -273,7 +273,7 @@
                             <span class="text-2xl">{{ link.icon }}</span>
                             <div class="flex-1">
                                 <label class="text-sm font-medium text-gray-400 capitalize">{{ link.platform }}</label>
-                                <input type="text" name="url" value="{{ link.url }}"
+                                <input type="text" name="url_{{ link.platform }}" value="{{ link.url }}"
                                        class="w-full mt-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white text-sm">
                             </div>
                             <input type="hidden" name="platform" value="{{ link.platform }}">

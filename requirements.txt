@@ -5,3 +5,5 @@ aiosqlite
 python-multipart
 requests
 deep-translator
+python-dotenv
+pydantic
