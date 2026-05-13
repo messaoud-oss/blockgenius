@@ -1,0 +1,34 @@
+# Virtual environments
+venv/
+.env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Sensitive configuration files
+.env
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Database files (SQLite)
+*.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Distribution / build
+dist/
+build/
+*.egg-info/
+
+# Jupyter notebooks (if any)
+.ipynb_checkpoints/

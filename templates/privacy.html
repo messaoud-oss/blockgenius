@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - {{ settings.get('site_name', 'BlockGenius') }}</title>
+    <meta name="description" content="Privacy Policy - Learn how BlockGenius collects, uses, and protects your personal data.">
+    <meta property="og:title" content="Privacy Policy - {{ settings.get('site_name', 'BlockGenius') }}">
+    <meta property="og:description" content="Your privacy matters. Read our comprehensive privacy policy.">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-lg border-b border-neon-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg"></div>
+                    <span class="text-lg md:text-xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">← Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-orbitron font-bold mb-4">
+                    <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Privacy Policy</span>
+                </h1>
+                <p class="text-gray-500">Last updated: May 12, 2026</p>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">1. Introduction</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy 
+                        explains how we collect, use, disclose, and safeguard your information when you visit our website 
+                        and use our services. Please read this policy carefully. By accessing or using our platform, 
+                        you acknowledge that you have read and understood this Privacy Policy.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-purple mb-4">2. Information We Collect</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We may collect the following types of information when you use BlockGenius:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li><strong class="text-neon-blue">Personal Information:</strong> Email address when you subscribe to our newsletter or contact us through our forms.</li>
+                        <li><strong class="text-neon-blue">Usage Data:</strong> Anonymous information about how you interact with our website, including pages visited, time spent, and referring URLs.</li>
+                        <li><strong class="text-neon-blue">Device Information:</strong> Browser type, operating system, and device type for optimization purposes.</li>
+                        <li><strong class="text-neon-blue">Cookies and Tracking Technologies:</strong> As described in our Cookie Policy, we use cookies to enhance your experience and analyze site traffic.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-green mb-4">3. How We Use Your Information</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We use the collected information for the following purposes:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>To provide, maintain, and improve our website and services</li>
+                        <li>To send you newsletters, updates, and marketing communications (with your consent)</li>
+                        <li>To respond to your inquiries, comments, or questions</li>
+                        <li>To analyze usage patterns and improve user experience</li>
+                        <li>To comply with legal obligations and protect our rights</li>
+                        <li>To detect, prevent, and address technical issues or fraudulent activity</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-pink mb-4">4. Data Protection & Security</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We implement appropriate technical and organizational security measures to protect your 
+                        personal information against unauthorized access, alteration, disclosure, or destruction. 
+                        These measures include encryption, secure socket layer (SSL) technology, and regular 
+                        security audits. However, no method of transmission over the Internet or electronic 
+                        storage is 100% secure, and we cannot guarantee absolute security.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-yellow mb-4">5. Google AdSense & Advertising</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius uses Google AdSense to serve advertisements on our website. Google AdSense 
+                        uses cookies and web beacons to collect data about your visits to this and other websites 
+                        in order to provide relevant advertisements. This data includes:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>Browser type and version</li>
+                        <li>Device information (operating system, screen resolution)</li>
+                        <li>Pages visited and time spent on each page</li>
+                        <li>Referring URL and exit pages</li>
+                        <li>IP address (anonymized where required by law)</li>
+                        <li>Interaction with advertisements (clicks, impressions)</li>
+                    </ul>
+                    <p class="text-gray-400 leading-relaxed mt-4">
+                        <strong class="text-neon-blue">Google AdSense & DoubleClick Cookie:</strong> Google, as a third-party vendor, 
+                        uses cookies to serve ads on our site. Google's use of the DoubleClick cookie enables it 
+                        and its partners to serve ads based on your visit to our site and/or other sites on the 
+                        Internet. You may opt out of the use of the DoubleClick cookie for interest-based advertising 
+                        by visiting the <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-neon-blue hover:underline">Google Ads Settings</a> page.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mt-4">
+                        <strong class="text-neon-blue">Your Choices Regarding Google Ads:</strong>
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-neon-blue hover:underline">Google's Ads Settings</a></li>
+                        <li>You can opt out of third-party cookies used for interest-based advertising through the <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" class="text-neon-blue hover:underline">Network Advertising Initiative</a></li>
+                        <li>You can manage cookie preferences through your browser settings</li>
+                        <li>You can use the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-neon-blue hover:underline">Google Analytics Opt-Out Browser Add-on</a></li>
+                    </ul>
+                    <p class="text-gray-400 leading-relaxed mt-4">
+                        <strong class="text-neon-blue">GDPR Compliance for EEA Users:</strong> For users in the European Economic Area, 
+                        we obtain explicit consent before setting non-essential cookies. We use Google's Consent Mode 
+                        to communicate your consent choices to Google. You can manage your consent preferences at any 
+                        time through our cookie consent banner.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-yellow mb-4">6. Third-Party Disclosure</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We do not sell, trade, or rent your personal information to third parties. We may share 
+                        your information with trusted third-party service providers who assist us in operating 
+                        our website and services, provided they agree to keep your information confidential. 
+                        These third parties include:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>Google Analytics (for anonymous usage analysis)</li>
+                        <li>Google AdSense (for advertising)</li>
+                        <li>Email service providers (for newsletter delivery)</li>
+                        <li>Hosting providers (for website infrastructure)</li>
+                        <li>CDN providers (for content delivery optimization)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">7. Your Rights (GDPR & CCPA)</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Depending on your jurisdiction, you may have the following rights regarding your personal data:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li><strong class="text-neon-blue">Right to Access:</strong> Request a copy of the personal data we hold about you.</li>
+                        <li><strong class="text-neon-blue">Right to Rectification:</strong> Request correction of inaccurate or incomplete data.</li>
+                        <li><strong class="text-neon-blue">Right to Erasure:</strong> Request deletion of your personal data (subject to legal obligations).</li>
+                        <li><strong class="text-neon-blue">Right to Restrict Processing:</strong> Request limitation of how we use your data.</li>
+                        <li><strong class="text-neon-blue">Right to Data Portability:</strong> Request transfer of your data to another service provider.</li>
+                        <li><strong class="text-neon-blue">Right to Object:</strong> Object to the processing of your data for marketing purposes.</li>
+                        <li><strong class="text-neon-blue">Right to Withdraw Consent:</strong> Withdraw consent at any time where we rely on consent to process your data.</li>
+                    </ul>
+                    <p class="text-gray-400 mt-4">
+                        To exercise any of these rights, please contact us through the channels available on our website. 
+                        We will respond to your request within 30 days.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-purple mb-4">8. Data Retention</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We retain your personal information only for as long as necessary to fulfill the purposes 
+                        described in this Privacy Policy, or as required by applicable law. When we no longer 
+                        need your data, we will securely delete or anonymize it. Newsletter subscribers' data 
+                        is retained until you unsubscribe or request deletion.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-green mb-4">9. Children's Privacy</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius is not intended for individuals under the age of 18. We do not knowingly 
+                        collect personal information from children. If we become aware that a child has provided 
+                        us with personal data, we will take steps to delete such information promptly.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-pink mb-4">10. International Data Transfers</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Your information may be transferred to and processed in countries other than your own. 
+                        We ensure that appropriate safeguards are in place to protect your data in accordance 
+                        with applicable data protection laws, including Standard Contractual Clauses (SCCs) 
+                        for transfers from the EEA.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-yellow mb-4">11. Changes to This Privacy Policy</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We may update this Privacy Policy from time to time. We will notify you of any changes 
+                        by posting the new policy on this page and updating the "Last updated" date. We encourage 
+                        you to review this policy periodically. Your continued use of the platform after changes 
+                        constitutes acceptance of the updated policy.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">12. Contact Information</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        If you have any questions, concerns, or requests regarding this Privacy Policy or our 
+                        data practices, please contact us through the communication channels available on our 
+                        website. We are committed to addressing your concerns and resolving any issues promptly.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="/" class="text-neon-blue hover:text-neon-purple transition-colors">← Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-800 py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-600">
+            <p>&copy; 2026 {{ settings.get('site_name', 'BlockGenius') }}. {{ settings.get('footer_text', 'All rights reserved.') }}</p>
+        </div>
+    </footer>
+</body>
+</html>

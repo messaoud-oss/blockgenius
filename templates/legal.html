@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Notice - {{ settings.get('site_name', 'BlockGenius') }}</title>
+    <meta name="description" content="Legal Notice - Important information about BlockGenius services, jurisdiction, and regulatory compliance.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-lg border-b border-neon-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg"></div>
+                    <span class="text-lg md:text-xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/" class="nav-link">Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Legal Notice Content -->
+    <main class="pt-24 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12">
+                <h1 class="text-4xl md:text-5xl font-orbitron font-bold mb-4">
+                    <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Legal Notice</span>
+                </h1>
+                <p class="text-gray-400">Last updated: May 12, 2026</p>
+            </div>
+
+            <div class="prose prose-invert max-w-none space-y-8">
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">1. Company Information</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius is a blockchain technology platform providing educational content, market analysis, 
+                        and technological solutions. This Legal Notice governs your use of our website and services.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-purple mb-4">2. Jurisdictional Limitations</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Our services are intended for users in jurisdictions where cryptocurrency and blockchain 
+                        activities are legally permitted. We do not target or offer services to residents of:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>Countries where cryptocurrency trading is prohibited by law</li>
+                        <li>Jurisdictions that have imposed comprehensive sanctions</li>
+                        <li>Regions where blockchain services require specific licensing not held by BlockGenius</li>
+                    </ul>
+                    <p class="text-gray-400 mt-4">
+                        Users are solely responsible for ensuring compliance with their local laws and regulations 
+                        before accessing our services.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-green mb-4">3. No Financial Advice</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius does not provide financial, investment, or legal advice. All content published 
+                        on our platform, including market analysis, price predictions, and educational materials, 
+                        is for informational purposes only. Cryptocurrency investments carry inherent risks, and 
+                        users should conduct their own due diligence or consult with qualified financial advisors 
+                        before making investment decisions.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-pink mb-4">4. Intellectual Property</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        All content, trademarks, logos, and intellectual property displayed on this website are 
+                        the property of BlockGenius or their respective owners. Unauthorized reproduction, 
+                        distribution, or modification of any content is strictly prohibited without prior 
+                        written consent.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-yellow mb-4">5. Limitation of Liability</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius shall not be held liable for any direct, indirect, incidental, consequential, 
+                        or punitive damages arising from your access to or use of our website and services. This 
+                        includes, but is not limited to, financial losses, data loss, or business interruption.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">6. Governing Law</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        These terms shall be governed by and construed in accordance with international laws 
+                        applicable to digital services. Any disputes arising from the use of this website shall 
+                        be resolved through binding arbitration in accordance with the rules of the International 
+                        Chamber of Commerce (ICC).
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-purple mb-4">7. Contact Information</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        For any legal inquiries or concerns regarding this Legal Notice, please contact us through 
+                        our official communication channels available on our website.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-600">
+            <p>&copy; 2026 {{ settings.get('site_name', 'BlockGenius') }}. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

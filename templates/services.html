@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - {{ settings.get('site_name', 'BlockGenius') }}</title>
+    <meta name="description" content="BlockGenius Services - Discover our packages for blockchain innovation, digital transformation, and strategic investment.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Services - {{ settings.get('site_name', 'BlockGenius') }}">
+    <meta property="og:description" content="Discover BlockGenius service packages for blockchain innovation.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url_for('services_page') }}">
+    <meta property="og:image" content="/static/og-image.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Services - {{ settings.get('site_name', 'BlockGenius') }}">
+    <meta name="twitter:description" content="Discover BlockGenius service packages for blockchain innovation.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            blue: '#00f0ff',
+                            purple: '#b400ff',
+                            green: '#00ff88',
+                            pink: '#ff00aa',
+                            yellow: '#ffe600'
+                        }
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-neon': 'pulseNeon 1.5s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { textShadow: '0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff' },
+                            '100%': { textShadow: '0 0 20px #b400ff, 0 0 40px #b400ff, 0 0 80px #b400ff' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        pulseNeon: {
+                            '0%, 100%': { boxShadow: '0 0 5px #00f0ff, 0 0 10px #00f0ff' },
+                            '50%': { boxShadow: '0 0 20px #00f0ff, 0 0 40px #00f0ff, 0 0 60px #00f0ff' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-lg border-b border-neon-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg animate-pulse-neon"></div>
+                    <a href="/" class="text-lg md:text-xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</a>
+                </div>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/#features" class="nav-link">Features</a>
+                    <a href="/services" class="nav-link text-neon-blue">Services</a>
+                    <a href="/about" class="nav-link">About</a>
+                    <a href="/blog" class="nav-link">Blog</a>
+                    <a href="/#contact" class="nav-link">Contact</a>
+                </div>
+                <div class="flex md:hidden items-center">
+                    <button class="text-neon-blue text-2xl" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">☰</button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-900/95 backdrop-blur-lg border-b border-neon-blue/20">
+            <div class="px-4 py-3 space-y-2">
+                <a href="/" class="block nav-link">Home</a>
+                <a href="/#features" class="block nav-link">Features</a>
+                <a href="/services" class="block nav-link text-neon-blue">Services</a>
+                <a href="/about" class="block nav-link">About</a>
+                <a href="/blog" class="block nav-link">Blog</a>
+                <a href="/#contact" class="block nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-4 overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-neon-blue/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-purple/10 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto text-center">
+            <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-neon-blue/10 border border-neon-blue/30 text-neon-blue text-sm font-semibold tracking-wider uppercase">📦 Our Services</div>
+            <h1 class="text-4xl md:text-6xl font-orbitron font-black mb-6">
+                <span class="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent">Premium Blockchain Solutions</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto font-light">Choose the perfect package for your blockchain journey — from smart launch to strategic investment</p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            {% if services %}
+            <div class="grid md:grid-cols-3 gap-8">
+                {% for service in services %}
+                {% set color_map = {'neon-blue': 'from-neon-blue to-neon-purple', 'neon-purple': 'from-neon-purple to-neon-pink', 'neon-yellow': 'from-neon-yellow to-neon-pink', 'neon-green': 'from-neon-green to-neon-blue', 'neon-pink': 'from-neon-pink to-neon-purple'} %}
+                {% set border_map = {'neon-blue': 'border-neon-blue/30 hover:border-neon-blue', 'neon-purple': 'border-neon-purple/30 hover:border-neon-purple', 'neon-yellow': 'border-neon-yellow/30 hover:border-neon-yellow', 'neon-green': 'border-neon-green/30 hover:border-neon-green', 'neon-pink': 'border-neon-pink/30 hover:border-neon-pink'} %}
+                {% set shadow_map = {'neon-blue': 'shadow-neon-blue/20', 'neon-purple': 'shadow-neon-purple/20', 'neon-yellow': 'shadow-neon-yellow/20', 'neon-green': 'shadow-neon-green/20', 'neon-pink': 'shadow-neon-pink/20'} %}
+                {% set bg_map = {'neon-blue': 'bg-neon-blue/10', 'neon-purple': 'bg-neon-purple/10', 'neon-yellow': 'bg-neon-yellow/10', 'neon-green': 'bg-neon-green/10', 'neon-pink': 'bg-neon-pink/10'} %}
+                {% set text_map = {'neon-blue': 'text-neon-blue', 'neon-purple': 'text-neon-purple', 'neon-yellow': 'text-neon-yellow', 'neon-green': 'text-neon-green', 'neon-pink': 'text-neon-pink'} %}
+                
+                <div class="group relative bg-gray-900/50 border {{ border_map.get(service.color, 'border-neon-blue/30 hover:border-neon-blue') }} rounded-2xl p-8 transition-all duration-500 hover:scale-[1.03] hover:shadow-xl {{ shadow_map.get(service.color, 'shadow-neon-blue/20') }} flex flex-col">
+                    <!-- Glow effect -->
+                    <div class="absolute -inset-0.5 bg-gradient-to-r {{ color_map.get(service.color, 'from-neon-blue to-neon-purple') }} rounded-2xl opacity-0 group-hover:opacity-10 blur-xl transition-opacity duration-500"></div>
+                    
+                    <div class="relative z-10 flex flex-col h-full">
+                        <!-- Icon -->
+                        <div class="text-5xl mb-6">{{ service.icon }}</div>
+                        
+                        <!-- Title & Subtitle -->
+                        <h3 class="text-2xl font-orbitron font-bold mb-2 {{ text_map.get(service.color, 'text-neon-blue') }}">{{ service.title }}</h3>
+                        <p class="text-gray-400 text-sm mb-4">{{ service.subtitle }}</p>
+                        
+                        <!-- Price -->
+                        <div class="mb-6">
+                            <span class="text-4xl font-orbitron font-black {{ text_map.get(service.color, 'text-neon-blue') }}">{{ service.price }}</span>
+                            <span class="text-gray-600 text-sm">/package</span>
+                        </div>
+                        
+                        <!-- Description -->
+                        <p class="text-gray-500 text-sm mb-6 leading-relaxed">{{ service.description }}</p>
+                        
+                        <!-- Features -->
+                        {% if service.features %}
+                        <div class="mb-8 flex-1">
+                            <h4 class="text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider">What's Included</h4>
+                            <ul class="space-y-3">
+                                {% for feature in service.features %}
+                                <li class="flex items-start gap-3 text-sm text-gray-400">
+                                    <span class="mt-0.5 {{ text_map.get(service.color, 'text-neon-blue') }}">✦</span>
+                                    <span>{{ feature }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- CTA Buttons -->
+                        <div class="mt-auto space-y-3">
+                            {% if service.payment_link %}
+                            <a href="{{ service.payment_link }}" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-6 py-4 bg-gradient-to-r {{ color_map.get(service.color, 'from-neon-blue to-neon-purple') }} rounded-xl font-bold text-sm hover:scale-105 transition-transform duration-300 shadow-lg {{ shadow_map.get(service.color, 'shadow-neon-blue/25') }}">
+                                💳 Buy Now →
+                            </a>
+                            {% endif %}
+                            <a href="/#contact" class="block w-full text-center px-6 py-4 border border-gray-700 rounded-xl font-bold text-sm hover:bg-gray-800 transition-all duration-300">
+                                Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-20">
+                <div class="text-6xl mb-6">📦</div>
+                <h3 class="text-2xl font-orbitron font-bold text-gray-400 mb-4">Services Coming Soon</h3>
+                <p class="text-gray-600">Our service packages are being prepared. Check back soon!</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Legal Disclaimer -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gray-900/30 border border-gray-800 rounded-2xl p-8">
+                <div class="flex items-start gap-4">
+                    <div class="text-3xl flex-shrink-0">⚖️</div>
+                    <div>
+                        <h3 class="text-lg font-orbitron font-bold text-gray-300 mb-3">إخلاء المسؤولية القانوني</h3>
+                        <div class="text-sm text-gray-500 leading-relaxed space-y-3">
+                            <p>يتم تقديم الخدمات والمنتجات المعروضة في هذه الصفحة لأغراض إعلامية وتعليمية فقط. لا تشكل هذه الخدمات نصيحة مالية أو استثمارية أو قانونية بأي شكل من الأشكال.</p>
+                            <p>BlockGenius ليست مستشاراً مالياً مرخصاً. جميع الاستثمارات في العملات الرقمية تنطوي على مخاطر عالية، وقد تؤدي إلى خسارة رأس المال بالكامل. يجب عليك استشارة مستشار مالي مؤهل قبل اتخاذ أي قرار استثماري.</p>
+                            <p>لا نضمن أي عوائد أو أرباح محددة نتيجة لاستخدام خدماتنا. الأداء السابق لا يضمن النتائج المستقبلية. أنت وحدك المسؤول عن قراراتك الاستثمارية.</p>
+                            <p>باستخدامك لخدماتنا، فإنك تقر بأنك فهمت وقبلت هذه المخاطر. لمزيد من المعلومات، يرجى الاطلاع على <a href="/terms" class="text-neon-blue hover:text-neon-purple transition-colors">شروط الخدمة</a> و <a href="/privacy" class="text-neon-blue hover:text-neon-purple transition-colors">سياسة الخصوصية</a>.</p>
+                        </div>
+                        <div class="mt-4 text-sm text-gray-600 border-t border-gray-800 pt-4">
+                            <p><strong>Legal Disclaimer (English):</strong> The services and products displayed on this page are for informational and educational purposes only. They do not constitute financial, investment, or legal advice. BlockGenius is not a licensed financial advisor. All cryptocurrency investments carry high risk and may result in total loss of capital. Past performance does not guarantee future results.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-orbitron font-bold mb-6">
+                <span class="bg-gradient-to-r from-neon-blue to-neon-green bg-clip-text text-transparent">Ready to Get Started?</span>
+            </h2>
+            <p class="text-gray-400 text-lg mb-8">Contact us today to discuss which package suits your needs best</p>
+            <a href="/#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-neon-blue to-neon-green rounded-xl font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-lg shadow-neon-blue/25">
+                Contact Us →
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-6 h-6 bg-gradient-to-br from-neon-blue to-neon-purple rounded"></div>
+                        <span class="text-lg font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                    </div>
+                    <p class="text-gray-500 text-sm max-w-md">Pioneering the future of decentralized technology with innovative blockchain solutions.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="/" class="hover:text-neon-blue transition-colors">Home</a></li>
+                        <li><a href="/#features" class="hover:text-neon-blue transition-colors">Features</a></li>
+                        <li><a href="/services" class="hover:text-neon-blue transition-colors">Services</a></li>
+                        <li><a href="/about" class="hover:text-neon-blue transition-colors">About</a></li>
+                        <li><a href="/blog" class="hover:text-neon-blue transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="/privacy" class="hover:text-neon-blue transition-colors">Privacy Policy</a></li>
+                        <li><a href="/terms" class="hover:text-neon-blue transition-colors">Terms of Service</a></li>
+                        <li><a href="/cookies" class="hover:text-neon-blue transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-600">
+                <p>&copy; 2026 {{ settings.get('site_name', 'BlockGenius') }}. {{ settings.get('footer_text', 'All rights reserved.') }}</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

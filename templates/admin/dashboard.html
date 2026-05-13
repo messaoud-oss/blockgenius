@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BlockGenius</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <!-- Admin Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-xl border-b border-gray-800">
+        <div class="max-w-full mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="text-gray-400 hover:text-neon-blue transition-colors text-xl md:hidden">☰</button>
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg flex items-center justify-center text-sm">BG</div>
+                    <span class="text-lg font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent hidden sm:inline">BlockGenius Admin</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/" target="_blank" class="text-gray-400 hover:text-neon-blue transition-colors text-sm flex items-center gap-1">🌐 <span class="hidden sm:inline">View Site</span></a>
+                    <a href="{{ admin_prefix }}/logout" class="px-4 py-2 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 hover:bg-red-500/20 transition-all text-sm">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-16 left-0 bottom-0 w-64 bg-gray-900/50 border-r border-gray-800 overflow-y-auto z-40 -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="p-4 space-y-2">
+            <a href="#overview" onclick="switchTab('overview')" class="tab-link active flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all" data-tab="overview">
+                <span>📊</span> <span>Overview</span>
+            </a>
+            <a href="#posts" onclick="switchTab('posts')" class="tab-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all" data-tab="posts">
+                <span>📝</span> <span>Posts</span>
+            </a>
+            <a href="{{ admin_prefix }}/services?access={{ access_key }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all">
+                <span>📦</span> <span>Services</span>
+            </a>
+            <a href="{{ admin_prefix }}/features?access={{ access_key }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all">
+                <span>⭐</span> <span>Features</span>
+            </a>
+            <a href="{{ admin_prefix }}/posts?access={{ access_key }}&post_type=affiliate" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all">
+                <span>🛒</span> <span>Affiliate Manager</span>
+            </a>
+            <a href="#social" onclick="switchTab('social')" class="tab-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all" data-tab="social">
+                <span>🔗</span> <span>Social Links</span>
+            </a>
+            <a href="#settings" onclick="switchTab('settings')" class="tab-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all" data-tab="settings">
+                <span>⚙️</span> <span>Settings</span>
+            </a>
+            <a href="#contact" onclick="switchTab('contact')" class="tab-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all" data-tab="contact">
+                <span>📞</span> <span>Contact Info</span>
+            </a>
+            <a href="#subscribers" onclick="switchTab('subscribers')" class="tab-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all" data-tab="subscribers">
+                <span>👥</span> <span>Subscribers</span>
+            </a>
+            <a href="#security" onclick="switchTab('security')" class="tab-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-neon-blue hover:bg-gray-800/50 transition-all" data-tab="security">
+                <span>🔒</span> <span>Security</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="md:ml-64 pt-16 min-h-screen">
+        <div class="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+
+            <!-- Success/Error Messages -->
+            {% if request.query_params.get('success') %}
+            <div class="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 text-sm flex items-center gap-2 animate-fadeIn">
+                <span>✅</span> 
+                {% if request.query_params.get('success') == 'created' %}Post created successfully!
+                {% elif request.query_params.get('success') == 'updated' %}Updated successfully!
+                {% elif request.query_params.get('success') == 'deleted' %}Deleted successfully!
+                {% elif request.query_params.get('success') == 'password_changed' %}Password changed successfully!
+                {% else %}Operation completed successfully!{% endif %}
+            </div>
+            {% endif %}
+            {% if request.query_params.get('error') %}
+            <div class="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm flex items-center gap-2 animate-fadeIn">
+                <span>⚠️</span>
+                {% if request.query_params.get('error') == 'passwords_dont_match' %}New passwords don't match!
+                {% elif request.query_params.get('error') == 'password_too_short' %}Password must be at least 8 characters!
+                {% elif request.query_params.get('error') == 'wrong_password' %}Current password is incorrect!
+                {% else %}An error occurred!{% endif %}
+            </div>
+            {% endif %}
+
+            <!-- ===== TAB: OVERVIEW ===== -->
+            <div id="tab-overview" class="tab-content active">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Dashboard Overview</h1>
+                    <p class="text-gray-500 mt-2">Welcome to the BlockGenius admin panel. Manage your entire site from here.</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+                    <div class="stat-card bg-gradient-to-br from-neon-blue/10 to-transparent border border-neon-blue/20">
+                        <div class="text-2xl mb-2">📝</div>
+                        <div class="text-2xl font-orbitron font-bold text-neon-blue">{{ stats.total_posts }}</div>
+                        <div class="text-xs text-gray-500">Total Posts</div>
+                    </div>
+                    <div class="stat-card bg-gradient-to-br from-neon-green/10 to-transparent border border-neon-green/20">
+                        <div class="text-2xl mb-2">✅</div>
+                        <div class="text-2xl font-orbitron font-bold text-neon-green">{{ stats.published_posts }}</div>
+                        <div class="text-xs text-gray-500">Published</div>
+                    </div>
+                    <div class="stat-card bg-gradient-to-br from-neon-yellow/10 to-transparent border border-neon-yellow/20">
+                        <div class="text-2xl mb-2">📄</div>
+                        <div class="text-2xl font-orbitron font-bold text-neon-yellow">{{ stats.draft_posts }}</div>
+                        <div class="text-xs text-gray-500">Drafts</div>
+                    </div>
+                    <div class="stat-card bg-gradient-to-br from-neon-purple/10 to-transparent border border-neon-purple/20">
+                        <div class="text-2xl mb-2">📰</div>
+                        <div class="text-2xl font-orbitron font-bold text-neon-purple">{{ stats.total_articles }}</div>
+                        <div class="text-xs text-gray-500">Articles</div>
+                    </div>
+                    <div class="stat-card bg-gradient-to-br from-neon-pink/10 to-transparent border border-neon-pink/20">
+                        <div class="text-2xl mb-2">🛒</div>
+                        <div class="text-2xl font-orbitron font-bold text-neon-pink">{{ stats.total_affiliates }}</div>
+                        <div class="text-xs text-gray-500">Affiliates</div>
+                    </div>
+                    <div class="stat-card bg-gradient-to-br from-neon-blue/10 to-transparent border border-neon-blue/20">
+                        <div class="text-2xl mb-2">👥</div>
+                        <div class="text-2xl font-orbitron font-bold text-neon-blue">{{ stats.total_subscribers }}</div>
+                        <div class="text-xs text-gray-500">Subscribers</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold mb-4">Quick Actions</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="{{ admin_prefix }}/posts/new?access={{ access_key }}" class="p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all text-center">
+                                <div class="text-2xl mb-1">✍️</div>
+                                <div class="text-sm text-gray-400">New Post</div>
+                            </a>
+                            <a href="{{ admin_prefix }}/posts?access={{ access_key }}&post_type=affiliate" class="p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all text-center">
+                                <div class="text-2xl mb-1">🛒</div>
+                                <div class="text-sm text-gray-400">New Affiliate</div>
+                            </a>
+                            <a href="#" onclick="switchTab('social')" class="p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all text-center">
+                                <div class="text-2xl mb-1">🔗</div>
+                                <div class="text-sm text-gray-400">Social Links</div>
+                            </a>
+                            <a href="#" onclick="switchTab('settings')" class="p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all text-center">
+                                <div class="text-2xl mb-1">⚙️</div>
+                                <div class="text-sm text-gray-400">Settings</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold mb-4">Recent Posts</h3>
+                        <div class="space-y-3">
+                            {% if posts %}
+                                {% for post in posts[:5] %}
+                                <a href="{{ admin_prefix }}/posts/edit/{{ post.id }}?access={{ access_key }}" class="flex items-center gap-3 p-3 bg-gray-800/30 rounded-xl hover:bg-gray-800/50 transition-all">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br {% if post.post_type == 'affiliate' %}from-neon-yellow to-neon-pink{% else %}from-neon-blue to-neon-purple{% endif %} flex items-center justify-center text-sm">
+                                        {{ '🛒' if post.post_type == 'affiliate' else '📝' }}
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="text-sm font-medium truncate">{{ post.title }}</div>
+                                        <div class="text-xs text-gray-600">{{ post.created_at[:10] if post.created_at else '' }}</div>
+                                    </div>
+                                    <span class="text-xs px-2 py-1 rounded-full {% if post.status == 'published' %}bg-green-500/10 text-green-400 border border-green-500/30{% else %}bg-yellow-500/10 text-yellow-400 border border-yellow-500/30{% endif %}">
+                                        {{ post.status }}
+                                    </span>
+                                </a>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-gray-600 text-sm text-center py-4">No posts yet. Create your first one!</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: POSTS ===== -->
+            <div id="tab-posts" class="tab-content">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <h2 class="text-2xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Posts Management</h2>
+                    <a href="{{ admin_prefix }}/posts/new?access={{ access_key }}" class="px-6 py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold text-sm hover:scale-105 transition-transform text-center">
+                        ✨ New Post
+                    </a>
+                </div>
+
+                <!-- Posts Table -->
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-800">
+                                    <th class="text-left p-4 text-gray-400 text-sm font-medium">Title</th>
+                                    <th class="text-left p-4 text-gray-400 text-sm font-medium hidden md:table-cell">Type</th>
+                                    <th class="text-left p-4 text-gray-400 text-sm font-medium hidden sm:table-cell">Status</th>
+                                    <th class="text-left p-4 text-gray-400 text-sm font-medium hidden lg:table-cell">Date</th>
+                                    <th class="text-right p-4 text-gray-400 text-sm font-medium">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if posts %}
+                                    {% for post in posts %}
+                                    <tr class="border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                {% if post.image_url %}
+                                                <img src="{{ post.image_url }}" alt="" class="w-10 h-10 rounded-lg object-cover" loading="lazy">
+                                                {% else %}
+                                                <div class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-lg">
+                                                    {{ '🛒' if post.post_type == 'affiliate' else '📝' }}
+                                                </div>
+                                                {% endif %}
+                                                <div>
+                                                    <div class="font-medium text-sm">{{ post.title }}</div>
+                                                    <div class="text-xs text-gray-600">{{ post.slug }}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4 hidden md:table-cell">
+                                            <span class="text-xs px-2 py-1 rounded-full {% if post.post_type == 'affiliate' %}bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30{% else %}bg-neon-blue/10 text-neon-blue border border-neon-blue/30{% endif %}">
+                                                {{ post.post_type }}
+                                            </span>
+                                        </td>
+                                        <td class="p-4 hidden sm:table-cell">
+                                            <span class="text-xs px-2 py-1 rounded-full {% if post.status == 'published' %}bg-green-500/10 text-green-400 border border-green-500/30{% else %}bg-yellow-500/10 text-yellow-400 border border-yellow-500/30{% endif %}">
+                                                {{ post.status }}
+                                            </span>
+                                        </td>
+                                        <td class="p-4 text-sm text-gray-500 hidden lg:table-cell">{{ post.created_at[:10] if post.created_at else '' }}</td>
+                                        <td class="p-4 text-right">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <a href="{{ admin_prefix }}/posts/edit/{{ post.id }}?access={{ access_key }}" class="px-3 py-1.5 bg-neon-blue/10 border border-neon-blue/30 rounded-lg text-neon-blue hover:bg-neon-blue/20 transition-all text-xs">✏️ Edit</a>
+                                                <form method="POST" action="{{ admin_prefix }}/posts/delete/{{ post.id }}?access={{ access_key }}" onsubmit="return confirm('Delete this post?')" class="inline">
+                                                    <button type="submit" class="px-3 py-1.5 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 hover:bg-red-500/20 transition-all text-xs">🗑️</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="5" class="p-8 text-center text-gray-600">No posts found. Create your first post!</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: SOCIAL LINKS ===== -->
+            <div id="tab-social" class="tab-content">
+                <h2 class="text-2xl font-orbitron font-bold mb-6 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Social Links</h2>
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+                    <form method="POST" action="{{ admin_prefix }}/social/update?access={{ access_key }}" class="space-y-4">
+                        {% for link in social_links %}
+                        <div class="flex items-center gap-4 p-4 bg-gray-800/30 rounded-xl">
+                            <span class="text-2xl">{{ link.icon }}</span>
+                            <div class="flex-1">
+                                <label class="text-sm font-medium text-gray-400 capitalize">{{ link.platform }}</label>
+                                <input type="text" name="url" value="{{ link.url }}"
+                                       class="w-full mt-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white text-sm">
+                            </div>
+                            <input type="hidden" name="platform" value="{{ link.platform }}">
+                        </div>
+                        {% endfor %}
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold hover:scale-[1.02] transition-transform">
+                            🔄 Update All Social Links
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== TAB: SETTINGS ===== -->
+            <div id="tab-settings" class="tab-content">
+                <h2 class="text-2xl font-orbitron font-bold mb-6 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Site Settings</h2>
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+                    <form method="POST" action="{{ admin_prefix }}/settings/update?access={{ access_key }}" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Site Name</label>
+                                <input type="text" name="site_name" value="{{ settings.get('site_name', 'BlockGenius') }}"
+                                       class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Site Description</label>
+                                <input type="text" name="site_description" value="{{ settings.get('site_description', '') }}"
+                                       class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Footer Text</label>
+                            <input type="text" name="footer_text" value="{{ settings.get('footer_text', '') }}"
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Privacy Policy</label>
+                            <textarea name="privacy_policy" rows="10"
+                                      class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white font-mono text-sm">{{ settings.get('privacy_policy', '') }}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">About Us</label>
+                            <textarea name="about_us" rows="10"
+                                      class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white font-mono text-sm">{{ settings.get('about_us', '') }}</textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold hover:scale-[1.02] transition-transform">
+                            💾 Save All Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== TAB: CONTACT INFO ===== -->
+            <div id="tab-contact" class="tab-content">
+                <h2 class="text-2xl font-orbitron font-bold mb-6 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Contact Information</h2>
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+                    <form method="POST" action="{{ admin_prefix }}/contact/update?access={{ access_key }}" class="space-y-4">
+                        {% set contact_dict = {} %}
+                        {% for c in contact_info %}
+                            {% set _ = contact_dict.update({c.info_type: c.value}) %}
+                        {% endfor %}
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">📧 Email</label>
+                            <input type="email" name="email" value="{{ contact_dict.get('email', '') }}"
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">📞 Phone (Call)</label>
+                            <input type="text" name="phone" value="{{ contact_dict.get('phone', '') }}" placeholder="+1 (555) 123-4567"
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                            <p class="text-xs text-gray-600 mt-1">This will appear as a click-to-call button on mobile devices</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">📍 Address</label>
+                            <input type="text" name="address" value="{{ contact_dict.get('address', '') }}"
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                        </div>
+                        <div class="border-t border-gray-800 pt-6 mt-6">
+                            <h3 class="text-lg font-bold text-neon-blue mb-4">🌐 Social Media & Messaging</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">📘 Facebook Page URL</label>
+                                    <input type="url" name="facebook" value="{{ contact_dict.get('facebook', '') }}" placeholder="https://facebook.com/yourpage"
+                                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">💬 WhatsApp Number</label>
+                                    <input type="text" name="whatsapp" value="{{ contact_dict.get('whatsapp', '') }}" placeholder="+1234567890"
+                                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                                    <p class="text-xs text-gray-600 mt-1">Enter full number with country code (e.g., +1234567890)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold hover:scale-[1.02] transition-transform">
+                            💾 Update Contact Info
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== TAB: SUBSCRIBERS ===== -->
+            <div id="tab-subscribers" class="tab-content">
+                <h2 class="text-2xl font-orbitron font-bold mb-6 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Subscribers ({{ stats.total_subscribers }})</h2>
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-800">
+                                    <th class="text-left p-4 text-gray-400 text-sm font-medium">Email</th>
+                                    <th class="text-left p-4 text-gray-400 text-sm font-medium hidden sm:table-cell">Subscribed At</th>
+                                    <th class="text-right p-4 text-gray-400 text-sm font-medium">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if subscribers %}
+                                    {% for sub in subscribers %}
+                                    <tr class="border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors">
+                                        <td class="p-4 text-sm">{{ sub.email }}</td>
+                                        <td class="p-4 text-sm text-gray-500 hidden sm:table-cell">{{ sub.subscribed_at[:19] if sub.subscribed_at else '' }}</td>
+                                        <td class="p-4 text-right">
+                                            <form method="POST" action="{{ admin_prefix }}/subscribers/delete/{{ sub.id }}?access={{ access_key }}" onsubmit="return confirm('Delete this subscriber?')">
+                                                <button type="submit" class="px-3 py-1.5 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 hover:bg-red-500/20 transition-all text-xs">🗑️ Remove</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="3" class="p-8 text-center text-gray-600">No subscribers yet.</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: SECURITY ===== -->
+            <div id="tab-security" class="tab-content">
+                <h2 class="text-2xl font-orbitron font-bold mb-6 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Security Settings</h2>
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+                    <form method="POST" action="{{ admin_prefix }}/change-password?access={{ access_key }}" class="max-w-md space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Current Password</label>
+                            <input type="password" name="current_password" required
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">New Password</label>
+                            <input type="password" name="new_password" required minlength="8"
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Confirm New Password</label>
+                            <input type="password" name="confirm_password" required minlength="8"
+                                   class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold hover:scale-[1.02] transition-transform">
+                            🔒 Change Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

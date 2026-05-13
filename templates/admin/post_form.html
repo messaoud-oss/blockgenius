@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if post %}Edit Post{% else %}New Post{% endif %} - BlockGenius Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <!-- Quill.js Rich Text Editor (Open Source, no API key needed) -->
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Quill editor
+            const quill = new Quill('#contentEditor', {
+                theme: 'snow',
+                modules: {
+                    toolbar: [
+                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                        ['bold', 'italic', 'underline', 'strike'],
+                        [{ 'color': [] }, { 'background': [] }],
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                        [{ 'indent': '-1'}, { 'indent': '+1' }],
+                        [{ 'align': [] }],
+                        ['link', 'image', 'code-block'],
+                        ['blockquote', 'code'],
+                        ['clean']
+                    ]
+                },
+                placeholder: 'Write your content here...'
+            });
+
+            // Set initial content if editing
+            const hiddenContent = document.getElementById('contentHidden').value;
+            if (hiddenContent) {
+                quill.root.innerHTML = hiddenContent;
+            }
+
+            // Before form submit, copy Quill content to hidden textarea
+            const form = document.querySelector('form');
+            const textarea = document.querySelector('textarea[name="content"]');
+            form.addEventListener('submit', function() {
+                textarea.value = quill.root.innerHTML;
+            });
+        });
+    </script>
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-xl border-b border-gray-800">
+        <div class="max-w-full mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg flex items-center justify-center text-sm">BG</div>
+                    <span class="text-lg font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent hidden sm:inline">
+                        {% if post %}✏️ Edit Post{% else %}✨ New Post{% endif %}
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="{{ admin_prefix }}/posts?access={{ access_key }}" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">← Manage Posts</a>
+                    <a href="{{ admin_prefix }}?access={{ access_key }}" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">📊 Dashboard</a>
+                    <a href="{{ admin_prefix }}/logout" class="px-3 py-1.5 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 hover:bg-red-500/20 transition-all text-xs">🚪</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        {% if success %}
+        <div class="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 text-sm flex items-center gap-2 animate-fadeIn">
+            <span>✅</span> 
+            {% if success == 'created' %}Post created successfully!
+            {% elif success == 'updated' %}Post updated successfully!{% endif %}
+            {% if post %}
+            <a href="/blog/{{ post.slug }}" target="_blank" class="ml-auto text-neon-blue hover:underline">View Post →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% if error %}
+        <div class="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm flex items-center gap-2 animate-fadeIn">
+            <span>⚠️</span> {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% if post %}{{ admin_prefix }}/posts/edit/{{ post.id }}?access={{ access_key }}{% else %}{{ admin_prefix }}/posts/new?access={{ access_key }}{% endif %}" class="space-y-6">
+            <!-- Hidden field to pass content to Quill editor -->
+            <input type="hidden" id="contentHidden" value="{{ post.content if post else '' }}">
+
+            <!-- Basic Info -->
+            <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-neon-blue">📝 Basic Information</h3>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Title *</label>
+                    <input type="text" name="title" id="postTitle" required value="{{ post.title if post else '' }}"
+                           oninput="document.getElementById('slugPreview').textContent = this.value.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[-\s]+/g, '-').replace(/^-+|-+$/g, '')"
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white text-lg"
+                           placeholder="Enter post title">
+                    <p class="text-xs text-gray-600 mt-1">Slug: /blog/<span id="slugPreview" class="text-neon-blue">{{ post.slug if post else '' }}</span></p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Post Type</label>
+                        <select name="post_type"
+                                class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                            <option value="article" {% if post and post.post_type == 'article' %}selected{% endif %}>📝 Article</option>
+                            <option value="affiliate" {% if post and post.post_type == 'affiliate' %}selected{% endif %}>🛒 Affiliate Product</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Status</label>
+                        <select name="status"
+                                class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                            <option value="draft" {% if post and post.status == 'draft' %}selected{% endif %}>📄 Draft</option>
+                            <option value="published" {% if post and post.status == 'published' %}selected{% endif %}>✅ Published</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Author</label>
+                    <input type="text" name="author" value="{{ post.author if post else 'BlockGenius' }}"
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Excerpt (Short description for previews)</label>
+                    <textarea name="excerpt" rows="3"
+                              class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white"
+                              placeholder="Brief description for previews">{{ post.excerpt if post else '' }}</textarea>
+                </div>
+            </div>
+
+            <!-- Rich Text Content -->
+            <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-neon-purple">📄 Content (Rich Text Editor)</h3>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Write your content below:</label>
+                    <textarea name="content" id="contentEditor">{{ post.content if post else '' }}</textarea>
+                </div>
+            </div>
+
+            <!-- Media -->
+            <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-neon-green">🖼️ Media & Links</h3>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Image URL (for thumbnail)</label>
+                    <input type="url" name="image_url" value="{{ post.image_url if post else '' }}"
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white"
+                           placeholder="https://example.com/image.jpg">
+                    {% if post and post.image_url %}
+                    <img src="{{ post.image_url }}" alt="Preview" class="mt-2 h-24 rounded-lg object-cover">
+                    {% endif %}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">External Link (for affiliate products)</label>
+                    <input type="url" name="affiliate_link" value="{{ post.affiliate_link if post else '' }}"
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white"
+                           placeholder="https://affiliate-link.com/product">
+                </div>
+                <div id="affiliateTermsSection" class="{% if not post or post.post_type != 'affiliate' %}hidden{% endif %}">
+                    <label class="block text-sm font-medium text-gray-400 mb-2">📋 Affiliate Terms & Conditions</label>
+                    <textarea name="affiliate_terms" rows="4"
+                              class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white"
+                              placeholder="Terms and conditions for this affiliate offer...">{{ post.affiliate_terms if post else '' }}</textarea>
+                    <p class="text-xs text-gray-600 mt-1">Specify any requirements, eligibility criteria, or special conditions for this affiliate offer.</p>
+                </div>
+            </div>
+
+            <!-- SEO -->
+            <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-neon-yellow">🔍 SEO Settings</h3>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Meta Title</label>
+                    <input type="text" name="meta_title" value="{{ post.meta_title if post else '' }}"
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white"
+                           placeholder="SEO title (defaults to post title)">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Meta Description</label>
+                    <textarea name="meta_description" rows="3"
+                              class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white"
+                              placeholder="SEO description (defaults to excerpt)">{{ post.meta_description if post else '' }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Open Graph Image URL</label>
+                    <input type="url" name="og_image" value="{{ post.og_image if post else '' }}"
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 outline-none transition-all text-white"
+                           placeholder="https://example.com/og-image.jpg (defaults to image_url)">
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button type="submit"
+                        class="flex-1 py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold text-lg hover:scale-[1.02] transition-all duration-300 shadow-lg shadow-neon-blue/25">
+                    {% if post %}💾 Update Post{% else %}✨ Create Post{% endif %}
+                </button>
+                <a href="{{ admin_prefix }}/posts?access={{ access_key }}" class="py-4 px-8 border border-gray-700 rounded-xl text-center text-gray-400 hover:text-neon-blue hover:border-neon-blue/50 transition-all">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </main>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

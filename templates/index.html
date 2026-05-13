@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ settings.get('site_name', 'BlockGenius') }} - {{ settings.get('site_description', 'Next-Gen Blockchain Solutions') }}</title>
+    <meta name="description" content="{{ settings.get('site_description', 'BlockGenius - Pioneering the future of blockchain technology with innovative solutions.') }}">
+    <meta property="og:title" content="{{ settings.get('site_name', 'BlockGenius') }}">
+    <meta property="og:description" content="{{ settings.get('site_description', 'Pioneering the future of blockchain technology.') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url_for('read_root') }}">
+    <meta property="og:image" content="/static/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ settings.get('site_name', 'BlockGenius') }}">
+    <meta name="twitter:description" content="{{ settings.get('site_description', 'Pioneering the future of blockchain technology.') }}">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "{{ settings.get('site_name', 'BlockGenius') }}",
+        "description": "{{ settings.get('site_description', '') }}",
+        "url": "{{ request.url_for('read_root') }}",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            {% for c in contact_info %}
+            "{{ c.info_type }}": "{{ c.value }}"{% if not loop.last %},{% endif %}
+            {% endfor %}
+        },
+        "sameAs": [
+            {% for link in social_links %}
+            "{{ link.url }}"{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ]
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] },
+                    animation: { 'glow': 'glow 2s ease-in-out infinite alternate', 'float': 'float 6s ease-in-out infinite', 'pulse-neon': 'pulseNeon 1.5s ease-in-out infinite' },
+                    keyframes: {
+                        glow: { '0%': { textShadow: '0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff' }, '100%': { textShadow: '0 0 20px #b400ff, 0 0 40px #b400ff, 0 0 80px #b400ff' } },
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+                        pulseNeon: { '0%, 100%': { boxShadow: '0 0 5px #00f0ff, 0 0 10px #00f0ff' }, '50%': { boxShadow: '0 0 20px #00f0ff, 0 0 40px #00f0ff, 0 0 60px #00f0ff' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-lg border-b border-neon-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg animate-pulse-neon"></div>
+                    <span class="text-lg md:text-xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#home" class="nav-link" data-i18n="nav.home">Home</a>
+                    <a href="#features" class="nav-link" data-i18n="nav.features">Features</a>
+                    <a href="/services" class="nav-link">Services</a>
+                    <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+                    <a href="/blog" class="nav-link">Blog</a>
+                    <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+                    <div class="relative lang-dropdown">
+                        <button onclick="toggleLangDropdown()" class="lang-btn text-xs px-2 py-1" id="langToggle">🌐 <span id="currentLang">EN</span></button>
+                        <div id="langMenu" class="hidden absolute right-0 top-full mt-1 bg-gray-900 border border-gray-700 rounded-xl shadow-xl shadow-black/50 overflow-hidden min-w-[100px]">
+                            <button onclick="switchLang('en')" class="lang-option active w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="en">🇬🇧 English</button>
+                            <button onclick="switchLang('de')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="de">🇩🇪 Deutsch</button>
+                            <button onclick="switchLang('ar')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="ar">🇸🇦 العربية</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex md:hidden items-center gap-2">
+                    <div class="relative lang-dropdown">
+                        <button onclick="toggleLangDropdown()" class="lang-btn text-xs px-1.5 py-1" id="langToggleMobile">🌐</button>
+                        <div id="langMenuMobile" class="hidden absolute right-0 top-full mt-1 bg-gray-900 border border-gray-700 rounded-xl shadow-xl shadow-black/50 overflow-hidden min-w-[100px]">
+                            <button onclick="switchLang('en')" class="lang-option active w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="en">🇬🇧 EN</button>
+                            <button onclick="switchLang('de')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="de">🇩🇪 DE</button>
+                            <button onclick="switchLang('ar')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="ar">🇸🇦 AR</button>
+                        </div>
+                    </div>
+                    <button class="text-neon-blue text-2xl" onclick="toggleMobileMenu()">☰</button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-900/95 backdrop-blur-lg border-b border-neon-blue/20">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#home" class="block nav-link" data-i18n="nav.home">Home</a>
+                <a href="#features" class="block nav-link" data-i18n="nav.features">Features</a>
+                <a href="/services" class="block nav-link">Services</a>
+                <a href="#about" class="block nav-link" data-i18n="nav.about">About</a>
+                <a href="/blog" class="block nav-link">Blog</a>
+                <a href="#contact" class="block nav-link" data-i18n="nav.contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ticker -->
+    <div id="heroTicker" class="fixed top-16 left-0 right-0 z-30 bg-gray-950/70 backdrop-blur-md border-b border-neon-blue/10 overflow-hidden">
+        <div class="ticker-track flex items-center h-full whitespace-nowrap" id="tickerTrack">
+            <div class="ticker-loading text-gray-500 text-xs px-4 flex items-center gap-2">
+                <span class="inline-block w-3 h-3 border-2 border-neon-blue border-t-transparent rounded-full animate-spin"></span>
+                Loading market data...
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section id="heroSection" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Futuristic Hero Background -->
+        <div class="absolute inset-0">
+            <!-- Floating animated orbs -->
+            <div class="hero-orb"></div>
+            <div class="hero-orb"></div>
+            <div class="hero-orb"></div>
+            <div class="hero-orb"></div>
+            <!-- Primary futuristic grid background - blockchain/tech themed -->
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1932&auto=format&fit=crop')] bg-cover bg-center bg-no-repeat opacity-50"></div>
+            <!-- Secondary tech overlay with matrix-like effect -->
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1974&auto=format&fit=crop')] bg-cover bg-center bg-no-repeat opacity-30 mix-blend-overlay"></div>
+            <!-- Deep gradient layers -->
+            <div class="absolute inset-0 bg-gradient-to-b from-gray-950/60 via-gray-950/40 to-gray-950"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-neon-blue/20 via-transparent to-neon-purple/20 mix-blend-overlay"></div>
+            <!-- Animated neon orbs - larger and more vibrant -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-blue/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-neon-purple/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/3 right-1/3 w-72 h-72 bg-neon-pink/15 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-gradient-to-r from-neon-blue/10 to-neon-purple/10 rounded-full blur-3xl"></div>
+            <!-- Circuit board pattern overlay -->
+            <div class="absolute inset-0 opacity-40" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjAgMTBoMjB2MjBIMjB6TTEwIDMwaDQwdjIwSDEweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsIDI0MCwgMjU1LCAwLjA4KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTAgMGg2MHY2MEgweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDE4MCwgMCwgMjU1LCAwLjA2KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+'); background-size: 60px 60px;"></div>
+            <!-- Animated particle grid lines -->
+            <div class="absolute inset-0 opacity-20" style="background: linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px), linear-gradient(0deg, rgba(180,0,255,0.03) 1px, transparent 1px); background-size: 80px 80px;"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-neon-blue/10 border border-neon-blue/30 text-neon-blue text-sm font-semibold tracking-wider uppercase" data-i18n="hero.badge">🚀 Next-Gen Technology</div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-orbitron font-black mb-6 leading-tight">
+                <span class="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent animate-glow">{{ settings.get('site_name', 'BlockGenius') }}</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-3xl mx-auto font-light" data-i18n="hero.subtitle">Pioneering the future of decentralized technology with cutting-edge blockchain solutions</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="openNewsletterModal()" class="px-8 py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-lg shadow-neon-blue/25 cursor-pointer"><span data-i18n="hero.cta">Get Started</span></button>
+                <a href="#features" class="px-8 py-4 border border-neon-blue/50 rounded-xl font-bold text-lg hover:bg-neon-blue/10 transition-all duration-300"><span data-i18n="hero.learn">Learn More</span> <span class="ml-2">→</span></a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-neon-blue/50 rounded-full flex justify-center">
+                <div class="w-1.5 h-3 bg-neon-blue rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletterModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/70 backdrop-blur-sm">
+        <div class="bg-gray-900 border border-neon-blue/30 rounded-3xl p-8 max-w-md w-full mx-4 relative animate-float">
+            <button onclick="closeNewsletterModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-2xl transition-colors">&times;</button>
+            <div class="text-center">
+                <div class="text-5xl mb-4">🚀</div>
+                <h3 class="text-2xl font-orbitron font-bold mb-2 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent" data-i18n="modal.title">Start Your Journey</h3>
+                <p class="text-gray-400 mb-6" data-i18n="modal.subtitle">Subscribe to get exclusive access to our premium blockchain services</p>
+                <form id="modalSubscribeForm" class="space-y-4">
+                    <input type="email" id="modalEmail" placeholder="Enter your email" required class="w-full px-6 py-4 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors text-white text-center text-lg">
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-lg shadow-neon-blue/25 cursor-pointer" data-i18n="modal.cta">Subscribe & Get Started →</button>
+                </form>
+                <p class="text-xs text-gray-600 mt-4" data-i18n="modal.disclaimer">No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <section id="features" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-4" data-i18n="features.title"><span class="bg-gradient-to-r from-neon-blue to-neon-green bg-clip-text text-transparent">Revolutionary Features</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto" data-i18n="features.subtitle">Discover what makes {{ settings.get('site_name', 'BlockGenius') }} the most advanced blockchain platform</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% if features %}
+                    {% for feat in features %}
+                    <div class="feature-card group">
+                        <div class="feature-icon">{{ feat.icon }}</div>
+                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-neon-blue transition-colors">{{ feat.title }}</h3>
+                        <p class="text-gray-400">{{ feat.description }}</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="feature-card group"><div class="feature-icon">🐋</div><h3 class="text-xl font-bold mb-3 text-white group-hover:text-neon-blue transition-colors" data-i18n="features.f1.title">Whale Tracking</h3><p class="text-gray-400" data-i18n="features.f1.desc">Track movements of major investors and smart liquidity flows in real-time.</p></div>
+                <div class="feature-card group"><div class="feature-icon">🤖</div><h3 class="text-xl font-bold mb-3 text-white group-hover:text-neon-blue transition-colors" data-i18n="features.f2.title">AI Innovation</h3><p class="text-gray-400" data-i18n="features.f2.desc">Explore AI applications to maximize profits and optimize trading strategies.</p></div>
+                <div class="feature-card group"><div class="feature-icon">🛡️</div><h3 class="text-xl font-bold mb-3 text-white group-hover:text-neon-blue transition-colors" data-i18n="features.f3.title">Crypto Security</h3><p class="text-gray-400" data-i18n="features.f3.desc">Best practices for securing digital wallets and protecting your assets.</p></div>
+                <div class="feature-card group"><div class="feature-icon">🥇</div><h3 class="text-xl font-bold mb-3 text-white group-hover:text-neon-blue transition-colors" data-i18n="features.f4.title">Gold 314000 Project</h3><p class="text-gray-400" data-i18n="features.f4.desc">Innovative vision to link cryptocurrencies with gold reserves.</p></div>
+                <div class="feature-card group"><div class="feature-icon">🎯</div><h3 class="text-xl font-bold mb-3 text-white group-hover:text-neon-blue transition-colors" data-i18n="features.f5.title">Utility Focus</h3><p class="text-gray-400" data-i18n="features.f5.desc">Focus on real utility coins like XLM, XRP, and Hedera with tangible use cases.</p></div>
+                <div class="feature-card group"><div class="feature-icon">🏢</div><h3 class="text-xl font-bold mb-3 text-white group-hover:text-neon-blue transition-colors" data-i18n="features.f6.title">Digital Transformation</h3><p class="text-gray-400" data-i18n="features.f6.desc">Tech and accounting solutions for businesses transitioning to Web3.</p></div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Updates -->
+    <section id="updates" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-4" data-i18n="updates.title"><span class="bg-gradient-to-r from-neon-purple to-neon-pink bg-clip-text text-transparent">Latest Updates</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto" data-i18n="updates.subtitle">Stay informed with the latest news, insights, and updates from BlockGenius</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="updatesGrid">
+                {% if posts %}
+                    {% for post in posts %}
+                    <a href="/blog/{{ post.slug }}" class="update-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-purple/40 transition-all duration-300">
+                        {% if post.image_url %}
+                        <img src="{{ post.image_url }}" alt="{{ post.title }}" loading="lazy" class="w-full h-48 object-cover">
+                        {% else %}
+                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">📰</div>
+                        {% endif %}
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-xs px-2 py-1 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/30 font-semibold">{{ post.created_at[:10] if post.created_at else '' }}</span>
+                                {% if post.author %}<span class="text-xs text-gray-600">by {{ post.author }}</span>{% endif %}
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white group-hover:text-neon-purple transition-colors">{{ post.title }}</h3>
+                            {% if post.excerpt %}<p class="text-gray-400 text-sm leading-relaxed">{{ post.excerpt[:120] }}{% if post.excerpt|length > 120 %}...{% endif %}</p>{% endif %}
+                            <div class="mt-4 text-neon-purple text-sm font-semibold group-hover:text-neon-blue transition-colors">Read More →</div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                {% else %}
+                    <div class="update-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-purple/40 transition-all duration-300">
+                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">🐋</div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3"><span class="text-xs px-2 py-1 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/30 font-semibold">Coming Soon</span></div>
+                            <h3 class="text-lg font-bold mb-2 text-white group-hover:text-neon-purple transition-colors" data-i18n="updates.item1.title">Whale Tracking Dashboard</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed" data-i18n="updates.item1.desc">Real-time monitoring of major crypto whale movements and smart money flows across top exchanges.</p>
+                        </div>
+                    </div>
+                    <div class="update-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-purple/40 transition-all duration-300">
+                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">🥇</div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3"><span class="text-xs px-2 py-1 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/30 font-semibold">Coming Soon</span></div>
+                            <h3 class="text-lg font-bold mb-2 text-white group-hover:text-neon-purple transition-colors" data-i18n="updates.item2.title">Gold 314000 Integration</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed" data-i18n="updates.item2.desc">Revolutionary project bridging the gap between traditional gold reserves and digital assets.</p>
+                        </div>
+                    </div>
+                    <div class="update-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-purple/40 transition-all duration-300">
+                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">🤖</div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3"><span class="text-xs px-2 py-1 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/30 font-semibold">Coming Soon</span></div>
+                            <h3 class="text-lg font-bold mb-2 text-white group-hover:text-neon-purple transition-colors" data-i18n="updates.item3.title">AI Trading Assistant</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed" data-i18n="updates.item3.desc">Advanced AI-powered trading signals and market analysis for smarter investment decisions.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-6" data-i18n="about.title"><span class="bg-gradient-to-r from-neon-purple to-neon-pink bg-clip-text text-transparent">About BlockGenius</span></h2>
+                    <div class="text-gray-400 leading-relaxed space-y-4">
+                        {% if about_content %}{{ about_content }}{% else %}
+                        <p data-i18n="about.p1">BlockGenius is at the forefront of blockchain innovation, combining cutting-edge technology with visionary design to create solutions that empower businesses and individuals worldwide.</p>
+                        <p data-i18n="about.p2">Our team of expert developers, cryptographers, and blockchain architects work tirelessly to push the boundaries of what is possible in decentralized technology.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square rounded-2xl bg-gradient-to-br from-neon-purple/20 to-neon-pink/20 border border-neon-purple/30 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <div class="text-8xl mb-6">🔮</div>
+                            <h3 class="text-2xl font-orbitron font-bold text-neon-purple" data-i18n="about.tagline">Innovating the Future</h3>
+                            <p class="text-gray-500 mt-2" data-i18n="about.tagline_desc">One block at a time</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliates -->
+    <section id="affiliates" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-4" data-i18n="affiliates.title"><span class="bg-gradient-to-r from-neon-yellow to-neon-pink bg-clip-text text-transparent">Recommended Products</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto" data-i18n="affiliates.subtitle">Curated tools and resources to accelerate your blockchain journey</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% if affiliate_products %}
+                    {% for product in affiliate_products %}
+                    <div class="affiliate-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-yellow/40 transition-all duration-300">
+                        {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.title }}" loading="lazy" class="w-full h-48 object-cover">{% else %}<div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">🛒</div>{% endif %}
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3"><span class="text-xs px-2 py-1 rounded-full bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 font-semibold">Featured</span></div>
+                            <h3 class="text-lg font-bold mb-2 text-white group-hover:text-neon-yellow transition-colors">{{ product.title }}</h3>
+                            {% if product.excerpt %}<p class="text-gray-400 text-sm leading-relaxed">{{ product.excerpt[:120] }}{% if product.excerpt|length > 120 %}...{% endif %}</p>{% endif %}
+                            <a href="{{ product.affiliate_link or '#' }}" target="_blank" rel="noopener noreferrer" class="mt-4 neon-btn block text-center w-full">
+                                <span class="neon-btn-text">🚀 ابدأ الآن</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="affiliate-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-yellow/40 transition-all duration-300">
+                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">📊</div>
+                        <div class="p-6">
+                            <span class="text-xs px-2 py-1 rounded-full bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 font-semibold">Coming Soon</span>
+                            <h3 class="text-lg font-bold mt-3 mb-2 text-white group-hover:text-neon-yellow transition-colors" data-i18n="affiliates.item1.title">TradingView Pro</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed" data-i18n="affiliates.item1.desc">Professional charting and analysis tools for serious traders.</p>
+                        </div>
+                    </div>
+                    <div class="affiliate-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-yellow/40 transition-all duration-300">
+                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">🔒</div>
+                        <div class="p-6">
+                            <span class="text-xs px-2 py-1 rounded-full bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 font-semibold">Coming Soon</span>
+                            <h3 class="text-lg font-bold mt-3 mb-2 text-white group-hover:text-neon-yellow transition-colors" data-i18n="affiliates.item2.title">Ledger Hardware Wallet</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed" data-i18n="affiliates.item2.desc">The most secure way to store your cryptocurrencies offline.</p>
+                        </div>
+                    </div>
+                    <div class="affiliate-card group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-yellow/40 transition-all duration-300">
+                        <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">🤖</div>
+                        <div class="p-6">
+                            <span class="text-xs px-2 py-1 rounded-full bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 font-semibold">Coming Soon</span>
+                            <h3 class="text-lg font-bold mt-3 mb-2 text-white group-hover:text-neon-yellow transition-colors" data-i18n="affiliates.item3.title">3Commas Trading Bot</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed" data-i18n="affiliates.item3.desc">Automate your trading strategies with advanced bot technology.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-4" data-i18n="contact.title"><span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Get In Touch</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto" data-i18n="contact.subtitle">Ready to transform your blockchain vision into reality? Let's connect.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <div class="space-y-6">
+                        {% set contact_dict = {} %}
+                        {% for c in contact_info %}
+                            {% set _ = contact_dict.update({c.info_type: c.value}) %}
+                        {% endfor %}
+                        {% if contact_dict.get('email') %}
+                        <div class="flex items-center gap-4 p-4 bg-gray-900/50 border border-gray-800 rounded-xl">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center text-xl">📧</div>
+                            <div><div class="text-sm text-gray-500">Email</div><div class="font-medium">{{ contact_dict.get('email') }}</div></div>
+                        </div>
+                        {% endif %}
+                        {% if contact_dict.get('phone') %}
+                        <div class="flex items-center gap-4 p-4 bg-gray-900/50 border border-gray-800 rounded-xl">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center text-xl">📞</div>
+                            <div><div class="text-sm text-gray-500">Phone</div><div class="font-medium">{{ contact_dict.get('phone') }}</div></div>
+                        </div>
+                        {% endif %}
+                        {% if contact_dict.get('address') %}
+                        <div class="flex items-center gap-4 p-4 bg-gray-900/50 border border-gray-800 rounded-xl">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center text-xl">📍</div>
+                            <div><div class="text-sm text-gray-500">Address</div><div class="font-medium">{{ contact_dict.get('address') }}</div></div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-4 text-gray-300" data-i18n="contact.follow">Follow Us</h4>
+                        <div class="flex gap-4 flex-wrap">
+                            {% for link in social_links %}
+                             <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-gray-900/50 border border-gray-800 flex items-center justify-center text-xl hover:border-neon-blue/50 hover:bg-neon-blue/10 transition-all" title="{{ link.platform }}">{{ link.icon }}</a>
+                            {% endfor %}
+                            {% if contact_dict.get('facebook') %}
+                            <a href="{{ contact_dict.get('facebook') }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-gray-900/50 border border-gray-800 flex items-center justify-center text-xl hover:border-blue-500/50 hover:bg-blue-500/10 transition-all" title="Facebook"><i class="fab fa-facebook-f text-blue-500"></i></a>
+                            {% endif %}
+                            {% if contact_dict.get('whatsapp') %}
+                            <a href="https://wa.me/{{ contact_dict.get('whatsapp')|replace('+', '') }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-gray-900/50 border border-gray-800 flex items-center justify-center text-xl hover:border-green-500/50 hover:bg-green-500/10 transition-all" title="WhatsApp"><i class="fab fa-whatsapp text-green-500"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="Name" class="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors" required>
+                            <input type="email" placeholder="Email" class="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors" required>
+                        </div>
+                        <input type="text" placeholder="Subject" class="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                        <textarea rows="5" placeholder="Message" class="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors" required></textarea>
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold text-lg hover:scale-[1.02] transition-transform duration-300 shadow-lg shadow-neon-blue/25" data-i18n="contact.send">Send Message →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="bg-gradient-to-r from-neon-blue/10 to-neon-purple/10 border border-neon-blue/20 rounded-3xl p-12">
+                <h2 class="text-3xl md:text-4xl font-orbitron font-bold mb-4" data-i18n="newsletter.title"><span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Stay Updated</span></h2>
+                <p class="text-gray-400 mb-8" data-i18n="newsletter.subtitle">Subscribe to our newsletter for the latest blockchain insights and updates</p>
+                <form id="subscribeForm" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" id="subscribeEmail" placeholder="Enter your email" required class="flex-1 px-6 py-4 bg-gray-900 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors text-white">
+                    <button type="submit" class="px-8 py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold hover:scale-105 transition-transform" data-i18n="newsletter.cta">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Call Button -->
+    {% set contact_dict = {} %}
+    {% for c in contact_info %}
+        {% set _ = contact_dict.update({c.info_type: c.value}) %}
+    {% endfor %}
+    {% if contact_dict.get('phone') %}
+    <a href="tel:{{ contact_dict.get('phone') }}" class="fixed bottom-6 right-6 z-50 md:hidden w-14 h-14 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full flex items-center justify-center shadow-lg shadow-neon-blue/30 hover:scale-110 transition-transform animate-pulse-neon" title="Call Us">
+        <i class="fas fa-phone text-white text-xl"></i>
+    </a>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg"></div>
+                        <span class="font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">{{ settings.get('site_description', 'Next-Gen Blockchain Solutions') }}</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Quick Links</h4>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <a href="#home" class="block hover:text-neon-blue transition-colors">Home</a>
+                        <a href="#features" class="block hover:text-neon-blue transition-colors">Features</a>
+                        <a href="/services" class="block hover:text-neon-blue transition-colors">Services</a>
+                        <a href="/blog" class="block hover:text-neon-blue transition-colors">Blog</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Legal</h4>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <a href="/privacy" class="block hover:text-neon-blue transition-colors">Privacy Policy</a>
+                        <a href="/terms" class="block hover:text-neon-blue transition-colors">Terms of Service</a>
+                        <a href="/cookies" class="block hover:text-neon-blue transition-colors">Cookie Policy</a>
+                        <a href="/legal" class="block hover:text-neon-blue transition-colors">Legal Notice</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-300">Contact</h4>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        {% for c in contact_info %}
+                        <p>{{ c.value }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-600">
+                <p>{{ settings.get('footer_text', '© 2026 BlockGenius. All rights reserved.') }}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

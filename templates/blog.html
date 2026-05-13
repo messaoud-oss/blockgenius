@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - {{ settings.get('site_name', 'BlockGenius') }}</title>
+    <meta name="description" content="Latest blockchain insights, tutorials, and news from {{ settings.get('site_name', 'BlockGenius') }}">
+    <meta property="og:title" content="Blog - {{ settings.get('site_name', 'BlockGenius') }}">
+    <meta property="og:description" content="Latest blockchain insights, tutorials, and news">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url_for('blog_list') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Schema Markup for Blog -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "{{ settings.get('site_name', 'BlockGenius') }} Blog",
+        "description": "Latest blockchain insights and tutorials",
+        "url": "{{ request.url_for('blog_list') }}"
+    }
+    </script>
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-lg border-b border-neon-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg"></div>
+                    <span class="text-lg md:text-xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">← Home</a>
+                    <!-- Language Dropdown -->
+                    <div class="relative lang-dropdown">
+                        <button onclick="toggleLangDropdown()" class="lang-btn text-xs px-2 py-1" id="langToggle">
+                            🌐 <span id="currentLang">EN</span>
+                        </button>
+                        <div id="langMenu" class="hidden absolute right-0 top-full mt-1 bg-gray-900 border border-gray-700 rounded-xl shadow-xl shadow-black/50 overflow-hidden min-w-[100px]">
+                            <button onclick="switchLang('en')" class="lang-option active w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="en">🇬🇧 English</button>
+                            <button onclick="switchLang('de')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="de">🇩🇪 Deutsch</button>
+                            <button onclick="switchLang('ar')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="ar">🇸🇦 العربية</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-orbitron font-bold mb-4">
+                    <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Blog</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Latest insights, tutorials, and news from the blockchain world</p>
+            </div>
+
+            {% if posts %}
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for post in posts %}
+                <article class="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon-blue/30 transition-all duration-300 hover:shadow-lg hover:shadow-neon-blue/5 group">
+                    {% if post.image_url %}
+                    <img src="{{ post.image_url }}" alt="{{ post.title }}" loading="lazy" class="w-full h-48 object-cover">
+                    {% else %}
+                    <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">📝</div>
+                    {% endif %}
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-xs px-2 py-1 rounded-full bg-neon-blue/10 text-neon-blue border border-neon-blue/30">Article</span>
+                            {% if post.created_at %}
+                            <span class="text-xs text-gray-600">{{ post.created_at[:10] }}</span>
+                            {% endif %}
+                        </div>
+                        <h2 class="text-xl font-bold mb-2 group-hover:text-neon-blue transition-colors">
+                            <a href="/blog/{{ post.slug }}">{{ post.title }}</a>
+                        </h2>
+                        {% if post.excerpt %}
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-3">{{ post.excerpt[:150] }}{% if post.excerpt|length > 150 %}...{% endif %}</p>
+                        {% endif %}
+                        <a href="/blog/{{ post.slug }}" class="text-neon-blue hover:text-neon-purple transition-colors text-sm font-semibold">
+                            Read More →
+                        </a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-20">
+                <div class="text-6xl mb-6">📝</div>
+                <h2 class="text-2xl font-bold mb-4">No Articles Yet</h2>
+                <p class="text-gray-500">Check back soon for exciting blockchain content!</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-600">
+            <p>&copy; 2026 {{ settings.get('site_name', 'BlockGenius') }}. {{ settings.get('footer_text', 'All rights reserved.') }}</p>
+        </div>
+    </footer>
+</body>
+</html>

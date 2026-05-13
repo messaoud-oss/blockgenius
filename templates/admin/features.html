@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features Management - BlockGenius Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gray-900/50 border-r border-gray-800 p-6 hidden md:block">
+            <div class="flex items-center gap-2 mb-8">
+                <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg"></div>
+                <span class="font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">BlockGenius</span>
+            </div>
+            <nav class="space-y-2">
+                <a href="{{ admin_prefix }}?access={{ access_key }}" class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors">📊 Dashboard</a>
+                <a href="{{ admin_prefix }}/posts?access={{ access_key }}" class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors">📝 Posts</a>
+                <a href="{{ admin_prefix }}/services?access={{ access_key }}" class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors">📦 Services</a>
+                <a href="{{ admin_prefix }}/features?access={{ access_key }}" class="block px-4 py-2 rounded-lg bg-neon-blue/10 text-neon-blue border border-neon-blue/30 transition-colors">⭐ Features</a>
+                <a href="{{ admin_prefix }}/logout?access={{ access_key }}" class="block px-4 py-2 rounded-lg hover:bg-red-900/20 text-red-400 transition-colors mt-8">🚪 Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h1 class="text-3xl font-orbitron font-bold">
+                            <span class="bg-gradient-to-r from-neon-blue to-neon-green bg-clip-text text-transparent">Features Management</span>
+                        </h1>
+                        <p class="text-gray-500 mt-1">Manage homepage features dynamically</p>
+                    </div>
+                    <button onclick="document.getElementById('createModal').classList.remove('hidden')" class="px-4 py-2 bg-gradient-to-r from-neon-blue to-neon-green rounded-lg font-bold hover:scale-105 transition-transform">+ Add Feature</button>
+                </div>
+
+                {% if request.query_params.get('success') %}
+                <div class="mb-6 px-4 py-3 bg-neon-green/10 border border-neon-green/30 rounded-xl text-neon-green">
+                    ✅ Feature {{ request.query_params.get('success') }} successfully!
+                </div>
+                {% endif %}
+
+                <!-- Features Grid -->
+                <div class="grid gap-4">
+                    {% for feat in features %}
+                    <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-neon-blue/30 transition-all">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-start gap-4">
+                                <div class="text-4xl">{{ feat.icon }}</div>
+                                <div>
+                                    <h3 class="text-xl font-bold">{{ feat.title }}</h3>
+                                    <p class="text-gray-400 mt-1">{{ feat.description }}</p>
+                                    <div class="flex items-center gap-3 mt-2">
+                                        <span class="text-xs px-2 py-1 rounded-full {% if feat.status == 'published' %}bg-neon-green/10 text-neon-green border border-neon-green/30{% else %}bg-gray-700 text-gray-400{% endif %}">{{ feat.status }}</span>
+                                        <span class="text-xs text-gray-600">Order: {{ feat.sort_order }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button data-id="{{ feat.id }}" data-title="{{ feat.title }}" data-description="{{ feat.description }}" data-icon="{{ feat.icon }}" data-sort="{{ feat.sort_order|default(0) }}" data-status="{{ feat.status }}" onclick="editFeature(this)" class="px-3 py-1.5 bg-neon-blue/10 border border-neon-blue/30 rounded-lg text-sm hover:bg-neon-blue/20 transition-colors">Edit</button>
+                                <form method="POST" action="{{ admin_prefix }}/features/delete/{{ feat.id }}?access={{ access_key }}" onsubmit="return confirm('Delete this feature?')">
+                                    <button type="submit" class="px-3 py-1.5 bg-red-500/10 border border-red-500/30 rounded-lg text-sm text-red-400 hover:bg-red-500/20 transition-colors">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Modal -->
+    <div id="createModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+        <div class="bg-gray-900 border border-neon-blue/30 rounded-3xl p-8 max-w-lg w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-green bg-clip-text text-transparent">New Feature</h2>
+                <button onclick="document.getElementById('createModal').classList.add('hidden')" class="text-gray-500 hover:text-white text-2xl">&times;</button>
+            </div>
+            <form method="POST" action="{{ admin_prefix }}/features/create?access={{ access_key }}" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Title</label>
+                    <input type="text" name="title" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Description</label>
+                    <textarea name="description" rows="3" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Icon (emoji)</label>
+                        <input type="text" name="icon" value="🚀" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Sort Order</label>
+                        <input type="number" name="sort_order" value="0" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Status</label>
+                    <select name="status" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-neon-blue to-neon-green rounded-xl font-bold hover:scale-105 transition-transform">Create Feature</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+        <div class="bg-gray-900 border border-neon-blue/30 rounded-3xl p-8 max-w-lg w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-green bg-clip-text text-transparent">Edit Feature</h2>
+                <button onclick="document.getElementById('editModal').classList.add('hidden')" class="text-gray-500 hover:text-white text-2xl">&times;</button>
+            </div>
+            <form method="POST" action="" id="editForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Title</label>
+                    <input type="text" name="title" id="editTitle" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Description</label>
+                    <textarea name="description" id="editDescription" rows="3" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Icon (emoji)</label>
+                        <input type="text" name="icon" id="editIcon" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Sort Order</label>
+                        <input type="number" name="sort_order" id="editSortOrder" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Status</label>
+                    <select name="status" id="editStatus" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:border-neon-blue focus:outline-none transition-colors">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-neon-blue to-neon-green rounded-xl font-bold hover:scale-105 transition-transform">Update Feature</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function editFeature(btn) {
+            var id = btn.getAttribute('data-id');
+            var title = btn.getAttribute('data-title');
+            var description = btn.getAttribute('data-description');
+            var icon = btn.getAttribute('data-icon');
+            var sortOrder = btn.getAttribute('data-sort');
+            var status = btn.getAttribute('data-status');
+            document.getElementById('editForm').action = '{{ admin_prefix }}/features/update/' + id + '?access={{ access_key }}';
+            document.getElementById('editTitle').value = title;
+            document.getElementById('editDescription').value = description;
+            document.getElementById('editIcon').value = icon;
+            document.getElementById('editSortOrder').value = sortOrder;
+            document.getElementById('editStatus').value = status;
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

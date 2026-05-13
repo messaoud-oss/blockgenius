@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.meta_title or post.title }} - {{ settings.get('site_name', 'BlockGenius') }}</title>
+    <meta name="description" content="{{ post.meta_description or post.excerpt[:160] if post.excerpt else post.title }}">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ post.meta_title or post.title }}">
+    <meta property="og:description" content="{{ post.meta_description or post.excerpt[:160] if post.excerpt else post.title }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ request.url_for('blog_post', slug=post.slug) }}">
+    {% if post.og_image or post.image_url %}
+    <meta property="og:image" content="{{ post.og_image or post.image_url }}">
+    {% endif %}
+    <meta property="article:published_time" content="{{ post.created_at }}">
+    <meta property="article:author" content="{{ post.author }}">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ post.meta_title or post.title }}">
+    <meta name="twitter:description" content="{{ post.meta_description or post.excerpt[:160] if post.excerpt else post.title }}">
+    {% if post.og_image or post.image_url %}
+    <meta name="twitter:image" content="{{ post.og_image or post.image_url }}">
+    {% endif %}
+    
+    <!-- Schema Markup for Article -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "{{ post.title }}",
+        "description": "{{ post.excerpt[:200] if post.excerpt else post.title }}",
+        "author": {
+            "@type": "Person",
+            "name": "{{ post.author }}"
+        },
+        "datePublished": "{{ post.created_at }}",
+        "dateModified": "{{ post.updated_at or post.created_at }}",
+        {% if post.image_url %}
+        "image": "{{ post.image_url }}",
+        {% endif %}
+        "publisher": {
+            "@type": "Organization",
+            "name": "{{ settings.get('site_name', 'BlockGenius') }}"
+        }
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-lg border-b border-neon-blue/20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg"></div>
+                    <span class="text-lg font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/blog" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">← Blog</a>
+                    <a href="/" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">Home</a>
+                    <!-- Language Dropdown -->
+                    <div class="relative lang-dropdown">
+                        <button onclick="toggleLangDropdown()" class="lang-btn text-xs px-2 py-1" id="langToggle">
+                            🌐 <span id="currentLang">EN</span>
+                        </button>
+                        <div id="langMenu" class="hidden absolute right-0 top-full mt-1 bg-gray-900 border border-gray-700 rounded-xl shadow-xl shadow-black/50 overflow-hidden min-w-[100px]">
+                            <button onclick="switchLang('en')" class="lang-option active w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="en">🇬🇧 English</button>
+                            <button onclick="switchLang('de')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="de">🇩🇪 Deutsch</button>
+                            <button onclick="switchLang('ar')" class="lang-option w-full text-left px-3 py-2 text-xs hover:bg-gray-800 transition-colors flex items-center gap-2" data-lang="ar">🇸🇦 العربية</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16 px-4">
+        <article class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <header class="mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-xs px-3 py-1 rounded-full bg-neon-blue/10 text-neon-blue border border-neon-blue/30">
+                        {{ post.post_type|capitalize }}
+                    </span>
+                    {% if post.created_at %}
+                    <span class="text-sm text-gray-500">{{ post.created_at[:10] }}</span>
+                    {% endif %}
+                    <span class="text-sm text-gray-500">By {{ post.author }}</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-orbitron font-bold mb-4 leading-tight">
+                    <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ post.title }}</span>
+                </h1>
+                {% if post.excerpt %}
+                <p class="text-xl text-gray-400 leading-relaxed">{{ post.excerpt }}</p>
+                {% endif %}
+            </header>
+
+            <!-- Featured Image -->
+            {% if post.image_url %}
+            <div class="mb-8 rounded-2xl overflow-hidden">
+                <img src="{{ post.image_url }}" alt="{{ post.title }}" loading="lazy" class="w-full h-auto max-h-[500px] object-cover">
+            </div>
+            {% endif %}
+
+            <!-- Content -->
+            <div class="prose prose-invert max-w-none text-gray-300 leading-relaxed text-lg space-y-4">
+                {% set lines = post.content.split('\n') %}
+                {% for line in lines %}
+                    {% if line.startswith('## ') %}
+                        <h2 class="text-2xl font-bold text-neon-blue mt-8 mb-4">{{ line[3:] }}</h2>
+                    {% elif line.startswith('### ') %}
+                        <h3 class="text-xl font-bold text-neon-purple mt-6 mb-3">{{ line[4:] }}</h3>
+                    {% elif line.startswith('- ') %}
+                        <ul class="list-disc list-inside text-gray-400 ml-4">
+                            <li>{{ line[2:] }}</li>
+                        </ul>
+                    {% elif line.startswith('**') and line.endswith('**') %}
+                        <p class="font-bold text-white">{{ line[2:-2] }}</p>
+                    {% elif line.strip() == '' %}
+                        <div class="h-4"></div>
+                    {% else %}
+                        <p>{{ line }}</p>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- Affiliate Link -->
+            {% if post.post_type == 'affiliate' and post.affiliate_link %}
+            <div class="mt-8 p-6 bg-gradient-to-r from-neon-yellow/10 to-neon-pink/10 border border-neon-yellow/30 rounded-2xl">
+                <div class="flex items-center gap-4">
+                    <div class="text-3xl">🛒</div>
+                    <div>
+                        <h3 class="font-bold text-lg">Get This Product</h3>
+                        <p class="text-gray-400 text-sm">Click below to learn more and purchase</p>
+                    </div>
+                    <a href="{{ post.affiliate_link }}" target="_blank" rel="noopener noreferrer" 
+                       class="ml-auto px-6 py-3 bg-gradient-to-r from-neon-yellow to-neon-pink rounded-xl font-bold text-sm hover:scale-105 transition-transform">
+                        Buy Now →
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Share -->
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex items-center gap-4">
+                    <span class="text-gray-500 text-sm">Share this article:</span>
+                    <a href="https://twitter.com/intent/tweet?text={{ post.title }}&url={{ request.url_for('blog_post', slug=post.slug) }}" target="_blank" 
+                       class="px-4 py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors text-sm">🐦 Twitter</a>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.url_for('blog_post', slug=post.slug) }}" target="_blank"
+                       class="px-4 py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors text-sm">📘 Facebook</a>
+                    <a href="https://telegram.me/share/url?url={{ request.url_for('blog_post', slug=post.slug) }}&text={{ post.title }}" target="_blank"
+                       class="px-4 py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors text-sm">✈️ Telegram</a>
+                </div>
+            </div>
+
+            <!-- Back -->
+            <div class="mt-8">
+                <a href="/blog" class="text-neon-blue hover:text-neon-purple transition-colors">← Back to Blog</a>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-600">
+            <p>&copy; 2026 {{ settings.get('site_name', 'BlockGenius') }}. {{ settings.get('footer_text', 'All rights reserved.') }}</p>
+        </div>
+    </footer>
+</body>
+</html>
