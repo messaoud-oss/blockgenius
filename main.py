@@ -143,7 +143,7 @@ async def subscribe(email_req: EmailRequest):
     except Exception as e:
         raise HTTPException(
             status_code=500,
-            content={"status": "error", "message": "Internal server error"}
+            detail={"status": "error", "message": "Internal server error"}
         )
 
 @app.get("/privacy", response_class=HTMLResponse)
