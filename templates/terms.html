@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - {{ settings.get('site_name', 'BlockGenius') }}</title>
+    <meta name="description" content="Terms of Service - Please read these terms carefully before using BlockGenius services.">
+    <meta property="og:title" content="Terms of Service - {{ settings.get('site_name', 'BlockGenius') }}">
+    <meta property="og:description" content="Terms governing the use of BlockGenius platform and services.">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-lg border-b border-neon-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg"></div>
+                    <span class="text-lg md:text-xl font-orbitron font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ settings.get('site_name', 'BlockGenius') }}</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">← Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-orbitron font-bold mb-4">
+                    <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Terms of Service</span>
+                </h1>
+                <p class="text-gray-500">Last updated: May 12, 2026</p>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">1. Acceptance of Terms</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        By accessing or using BlockGenius ("the Platform"), you agree to be bound by these Terms of Service. 
+                        If you do not agree with any part of these terms, you must not use our services. These terms constitute 
+                        a legally binding agreement between you and BlockGenius.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-purple mb-4">2. Description of Services</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius provides educational content, market analysis, blockchain technology insights, and 
+                        related informational resources. Our services are for informational and educational purposes only 
+                        and do not constitute financial, investment, or legal advice.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-green mb-4">3. No Financial, Tax, or Accounting Advice Disclaimer</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        <strong class="text-neon-yellow">⚠️ CRITICAL DISCLAIMER — READ CAREFULLY:</strong> BlockGenius, its operators, contributors, and affiliates are <strong class="text-neon-blue">NOT</strong> licensed financial advisors, certified public accountants (CPAs), tax attorneys, or registered investment advisors unless explicitly stated otherwise in a separate written agreement.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mt-4">
+                        All content on this platform — including but not limited to articles, blog posts, market analyses, price predictions, technical indicators, trading signals, portfolio suggestions, commentary, and any other information — is provided <strong class="text-neon-yellow">STRICTLY FOR INFORMATIONAL AND EDUCATIONAL PURPOSES ONLY</strong>. It does not constitute:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>Financial, investment, or brokerage advice of any kind</li>
+                        <li>Tax advice or tax planning recommendations</li>
+                        <li>Accounting services, audits, or bookkeeping engagements</li>
+                        <li>Legal advice or attorney-client relationship</li>
+                        <li>A solicitation, offer, or recommendation to buy, sell, or hold any cryptocurrency, token, security, or financial instrument</li>
+                    </ul>
+                    <p class="text-gray-400 leading-relaxed mt-4">
+                        <strong class="text-neon-pink">CRYPTOCURRENCY AND BLOCKCHAIN INVESTMENTS CARRY EXTREME RISK.</strong> You can lose all of your invested capital. Past performance is NOT indicative of future results. Prices of digital assets are highly volatile and can fluctuate dramatically within short periods. You should:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>Consult with a qualified, licensed financial advisor before making any investment decisions</li>
+                        <li>Seek advice from a certified tax professional regarding your specific tax situation</li>
+                        <li>Engage a licensed attorney for any legal matters related to blockchain, crypto, or digital assets</li>
+                        <li>Conduct your own independent research (DYOR — Do Your Own Research)</li>
+                        <li>Never invest money you cannot afford to lose</li>
+                    </ul>
+                    <p class="text-gray-400 leading-relaxed mt-4">
+                        By using this platform, you acknowledge and agree that you are solely responsible for your own financial decisions and that BlockGenius shall not be held liable for any losses, damages, or adverse tax consequences arising from your use of the information provided herein.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-pink mb-4">4. User Responsibilities</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        As a user of BlockGenius, you agree to:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>Provide accurate and truthful information when subscribing or contacting us</li>
+                        <li>Use the platform in compliance with all applicable local, national, and international laws</li>
+                        <li>Not engage in any activity that could harm, disrupt, or compromise the platform's security</li>
+                        <li>Not attempt to access restricted areas of the platform without authorization</li>
+                        <li>Not use automated systems or bots to scrape, collect, or reproduce content without permission</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-yellow mb-4">5. Intellectual Property Rights</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        All content, materials, trademarks, logos, designs, and intellectual property displayed on 
+                        BlockGenius are owned by or licensed to BlockGenius. You may not reproduce, distribute, 
+                        modify, create derivative works from, or exploit any content without our express written permission. 
+                        Unauthorized use of our intellectual property may result in legal action.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">6. Limitation of Liability</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        To the maximum extent permitted by applicable law, BlockGenius, its affiliates, officers, 
+                        directors, employees, and agents shall not be liable for any direct, indirect, incidental, 
+                        special, consequential, or punitive damages, including but not limited to loss of profits, 
+                        data, use, goodwill, or other intangible losses resulting from:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 mt-4 space-y-2">
+                        <li>Your access to or use of (or inability to access or use) the platform</li>
+                        <li>Any conduct or content of any third party on the platform</li>
+                        <li>Unauthorized access, use, or alteration of your transmissions or content</li>
+                        <li>Any financial losses incurred based on information obtained from the platform</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-purple mb-4">7. Third-Party Links & Affiliate Disclosure</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius may contain links to third-party websites, products, or services. We are not 
+                        responsible for the content, privacy practices, or accuracy of information on third-party 
+                        sites. Some links on our platform may be affiliate links, meaning we may earn a commission 
+                        if you make a purchase through these links at no additional cost to you. We only recommend 
+                        products and services that we believe provide value to our users.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-green mb-4">8. Privacy & Data Protection</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Your use of BlockGenius is also governed by our Privacy Policy and Cookie Policy. By using 
+                        our platform, you consent to the collection and use of your information as described in 
+                        those policies. We implement reasonable security measures to protect your data but cannot 
+                        guarantee absolute security.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-pink mb-4">9. Termination</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        We reserve the right to suspend or terminate your access to BlockGenius at any time, 
+                        without prior notice, for conduct that we believe violates these Terms of Service or 
+                        is harmful to other users, third parties, or the platform itself.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-yellow mb-4">10. Changes to Terms</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        BlockGenius reserves the right to modify or update these Terms of Service at any time. 
+                        Changes will be effective immediately upon posting to this page. We encourage you to 
+                        review these terms periodically. Your continued use of the platform after any changes 
+                        constitutes acceptance of the new terms.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-blue mb-4">11. Governing Law</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        These Terms of Service shall be governed by and construed in accordance with international 
+                        laws applicable to digital services. Any disputes arising from these terms shall be resolved 
+                        through binding arbitration in accordance with the rules of the International Chamber of 
+                        Commerce (ICC).
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-2xl font-orbitron font-bold text-neon-purple mb-4">12. Contact Information</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        For questions, concerns, or inquiries regarding these Terms of Service, please contact us 
+                        through the communication channels available on our website.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="/" class="text-neon-blue hover:text-neon-purple transition-colors">← Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-800 py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-600">
+            <p>&copy; 2026 {{ settings.get('site_name', 'BlockGenius') }}. {{ settings.get('footer_text', 'All rights reserved.') }}</p>
+        </div>
+    </footer>
+</body>
+</html>

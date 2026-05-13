@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if service %}Edit{% else %}New{% endif %} Service - BlockGenius Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: { blue: '#00f0ff', purple: '#b400ff', green: '#00ff88', pink: '#ff00aa', yellow: '#ffe600' }
+                    },
+                    fontFamily: { 'orbitron': ['Orbitron', 'sans-serif'], 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-inter min-h-screen">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gray-900/50 border-r border-gray-800 p-6 flex flex-col">
+            <div class="flex items-center gap-2 mb-8">
+                <div class="w-6 h-6 bg-gradient-to-br from-neon-blue to-neon-purple rounded"></div>
+                <span class="font-orbitron font-bold text-sm bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">BlockGenius CMS</span>
+            </div>
+            <nav class="space-y-2 flex-1">
+                <a href="{{ admin_prefix }}?access={{ access_key }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-neon-blue hover:bg-neon-blue/5 transition-all">📊 Dashboard</a>
+                <a href="{{ admin_prefix }}/posts?access={{ access_key }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-neon-blue hover:bg-neon-blue/5 transition-all">📝 Posts</a>
+                <a href="{{ admin_prefix }}/services?access={{ access_key }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-neon-blue bg-neon-blue/10 border border-neon-blue/20 transition-all">📦 Services</a>
+                <a href="{{ admin_prefix }}?access={{ access_key }}&tab=social" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-neon-blue hover:bg-neon-blue/5 transition-all">🔗 Social Links</a>
+                <a href="{{ admin_prefix }}?access={{ access_key }}&tab=settings" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-neon-blue hover:bg-neon-blue/5 transition-all">⚙️ Settings</a>
+                <a href="{{ admin_prefix }}?access={{ access_key }}&tab=contact" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-neon-blue hover:bg-neon-blue/5 transition-all">📞 Contact</a>
+                <a href="{{ admin_prefix }}?access={{ access_key }}&tab=subscribers" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-neon-blue hover:bg-neon-blue/5 transition-all">👥 Subscribers</a>
+                <a href="{{ admin_prefix }}?access={{ access_key }}&tab=security" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-neon-blue hover:bg-neon-blue/5 transition-all">🔒 Security</a>
+            </nav>
+            <div class="pt-4 border-t border-gray-800">
+                <a href="{{ admin_prefix }}/logout" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-red-400 hover:text-red-300 hover:bg-red-500/5 transition-all">🚪 Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <div class="max-w-3xl mx-auto">
+                <!-- Header -->
+                <div class="mb-8">
+                    <a href="{{ admin_prefix }}/services?access={{ access_key }}" class="text-sm text-gray-500 hover:text-neon-blue transition-colors mb-2 inline-block">← Back to Services</a>
+                    <h1 class="text-2xl font-orbitron font-bold">{% if service %}Edit Service{% else %}New Service{% endif %}</h1>
+                    <p class="text-gray-500 text-sm mt-1">{% if service %}Update the service package details{% else %}Create a new service package{% endif %}</p>
+                </div>
+
+                <!-- Success Message -->
+                {% if success == 'created' %}
+                <div class="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400 text-sm">✅ Service created successfully!</div>
+                {% elif success == 'updated' %}
+                <div class="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400 text-sm">✅ Service updated successfully!</div>
+                {% endif %}
+
+                <!-- Error Message -->
+                {% if error %}
+                <div class="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">{{ error }}</div>
+                {% endif %}
+
+                <!-- Form -->
+                <form method="POST" action="{% if service %}{{ admin_prefix }}/services/edit/{{ service.id }}?access={{ access_key }}{% else %}{{ admin_prefix }}/services/new?access={{ access_key }}{% endif %}" class="space-y-6">
+                    <!-- Title -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">Service Title *</label>
+                        <input type="text" name="title" value="{{ service.title if service else '' }}" required
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors"
+                               placeholder="e.g., Smart Launch">
+                    </div>
+
+                    <!-- Subtitle -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">Subtitle</label>
+                        <input type="text" name="subtitle" value="{{ service.subtitle if service else '' }}"
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors"
+                               placeholder="e.g., Launch into blockchain with confidence">
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">Description</label>
+                        <textarea name="description" rows="3"
+                                  class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors"
+                                  placeholder="Describe the service package...">{{ service.description if service else '' }}</textarea>
+                    </div>
+
+                    <!-- Features (one per line) -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">Features (one per line)</label>
+                        <textarea name="features" rows="6"
+                                  class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors font-mono"
+                                  placeholder="Secure wallet creation&#10;Free initial consultation&#10;Quick start guide">{% if service and service.features %}{{ service.features|join('\n') }}{% endif %}</textarea>
+                        <p class="text-xs text-gray-600 mt-1">Enter each feature on a new line</p>
+                    </div>
+
+                    <!-- Price -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">Price</label>
+                        <input type="text" name="price" value="{{ service.price if service else '' }}"
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors"
+                               placeholder="e.g., $499">
+                    </div>
+
+                    <!-- Icon & Color Row -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">Icon (emoji)</label>
+                            <input type="text" name="icon" value="{{ service.icon if service else '📦' }}"
+                                   class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors text-center text-2xl"
+                                   placeholder="🚀">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">Color Theme</label>
+                            <select name="color"
+                                    class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors">
+                                <option value="neon-blue" {% if service and service.color == 'neon-blue' %}selected{% endif %}>🔵 Neon Blue</option>
+                                <option value="neon-purple" {% if service and service.color == 'neon-purple' %}selected{% endif %}>🟣 Neon Purple</option>
+                                <option value="neon-green" {% if service and service.color == 'neon-green' %}selected{% endif %}>🟢 Neon Green</option>
+                                <option value="neon-pink" {% if service and service.color == 'neon-pink' %}selected{% endif %}>🩷 Neon Pink</option>
+                                <option value="neon-yellow" {% if service and service.color == 'neon-yellow' %}selected{% endif %}>🟡 Neon Yellow</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Payment Link -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">💳 Payment Link (PayPal, Stripe, etc.)</label>
+                        <input type="url" name="payment_link" value="{{ service.payment_link if service else '' }}"
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors"
+                               placeholder="https://paypal.me/yourlink or https://buy.stripe.com/...">
+                        <p class="text-xs text-gray-600 mt-1">Customers will be redirected here to complete payment</p>
+                    </div>
+
+                    <!-- Sort Order & Status Row -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">Sort Order</label>
+                            <input type="number" name="sort_order" value="{{ service.sort_order if service else 0 }}"
+                                   class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors"
+                                   min="0" max="999">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-300 mb-2">Status</label>
+                            <select name="status"
+                                    class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-sm focus:border-neon-blue focus:outline-none transition-colors">
+                                <option value="draft" {% if service and service.status == 'draft' %}selected{% endif %}>📝 Draft</option>
+                                <option value="published" {% if service and service.status == 'published' %}selected{% endif %}>✅ Published</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="flex items-center gap-4 pt-4">
+                        <button type="submit" class="px-6 py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold text-sm hover:scale-105 transition-transform">
+                            {% if service %}Update Service{% else %}Create Service{% endif %}
+                        </button>
+                        <a href="{{ admin_prefix }}/services?access={{ access_key }}" class="px-6 py-3 border border-gray-700 rounded-xl text-sm text-gray-400 hover:text-gray-200 transition-colors">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
