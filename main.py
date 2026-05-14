@@ -471,7 +471,7 @@ async def admin_update_social(request: Request):
     for field_name, field_value in form_data.multi_items():
         if field_name.startswith("url_"):
             platform = field_name[4:]  # Remove "url_" prefix to get platform name
-            url = field_value
+            url = str(field_value)  # Convert to string (form values can be UploadFile | str)
             update_social_link(platform, url)
     
     return RedirectResponse(url=f"{ADMIN_PREFIX}?access={ADMIN_ACCESS_KEY}&tab=social&success=updated", status_code=303)
